@@ -1,8 +1,12 @@
-<!doctype html><html lang="th"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Foodborne Pathogen Symptom Explorer</title><style>
-*{box-sizing:border-box}body{margin:0;background:#f2f6f8;color:#173047;font:16px/1.65 system-ui,-apple-system,sans-serif}header{background:#132c42;color:#fff;padding:32px max(20px,calc((100vw - 1000px)/2));border-bottom:5px solid #19a59a}header p{color:#b9d9e2;margin:6px 0}h1{font-size:clamp(27px,5vw,43px);line-height:1.15;margin:8px 0}small{letter-spacing:2px;color:#8de2d8}main{max-width:1040px;margin:auto;padding:20px}nav,.chips,.actions{display:flex;gap:8px;flex-wrap:wrap}button,select{font:inherit;color:inherit;border:1px solid #cbdbe2;background:white;border-radius:9px;padding:10px;cursor:pointer}button{font-weight:650}button.active,button.primary{background:#086b70;color:white;border-color:#086b70}button:focus-visible,select:focus-visible{outline:3px solid #20b9b0}button:disabled{opacity:.6;cursor:default}.panel,.result{background:#fff;border:1px solid #dae5eb;border-radius:14px;padding:18px;margin:14px 0}.result{margin:0;border-top:4px solid #16868a}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}.filters{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}label{font-weight:650}select{display:block;width:100%;margin-top:5px}h2,h3{margin:0 0 10px;line-height:1.35}dt{font-size:12px;font-weight:bold;color:#526b7b;margin-top:8px}dd{margin:0}dl{margin:0}.muted{color:#526b7b;font-size:13px}.type{font-size:12px;font-weight:bold;color:#086b70;letter-spacing:1px}.actions{justify-content:space-between;align-items:center;margin-top:15px}.opt{display:block;width:100%;text-align:left;margin:8px 0;font-weight:500}.correct{background:#e3f5eb;border:2px solid #137c60}.wrong{background:#fff1eb;border:2px solid #b25040}#feedback{background:#eaf3f4;border-left:4px solid #086b70;padding:12px;margin-top:12px}a{color:#086b70}[hidden]{display:none!important} @media(max-width:560px){main{padding:12px}.filters{grid-template-columns:1fr}nav button{flex:1;font-size:14px}}
+<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101923"><title>FOODLAB / Investigation Studio</title><style>
+:root{color-scheme:dark;--bg:#101720;--panel:#17222d;--line:#314353;--soft:#253544;--text:#e6edf3;--dim:#a6b7c5;--accent:#74e3d2;--amber:#f2bd74;--red:#f0a3a3;--blue:#a1c2ff;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Noto Sans Thai",sans-serif}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-size:15px;line-height:1.65}button,input,select{font:inherit}button,select,input{border:1px solid var(--line);background:#1c2b38;color:var(--text);border-radius:4px;padding:9px 13px}button{cursor:pointer;font-weight:600}button:hover:not(:disabled){border-color:var(--accent);background:#2a3d48}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}button:disabled{opacity:.45;cursor:default}button.primary{background:var(--accent);border-color:var(--accent);color:#112a2a}button.primary:hover:not(:disabled){background:#a0f6e8}.secondary{background:transparent}a{color:var(--accent);overflow-wrap:anywhere}h1,h2,h3,p{margin-top:0}h1{font-size:clamp(29px,4vw,49px);line-height:1.12;letter-spacing:-1.3px;margin-bottom:13px}h2{font-size:24px;line-height:1.35;margin-bottom:12px}h3{font-size:17px;line-height:1.5;margin-bottom:8px}p{margin-bottom:12px}.muted,small{color:var(--dim)}.mono,.eyebrow,.navlabel,.crumb,.tag,.metric label,.sidebarfoot,.brand small{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:11px;letter-spacing:1.3px;text-transform:uppercase}.eyebrow{color:var(--accent);margin-bottom:12px}.tag{color:var(--amber)}.shell{margin-left:238px;min-height:100vh}#sidebar{position:fixed;inset:0 auto 0 0;width:238px;background:#0d141c;border-right:1px solid var(--line);padding:24px 15px;display:flex;flex-direction:column;z-index:20}.brand{display:flex;align-items:center;gap:12px;font-size:24px;font-weight:800;line-height:1.1;letter-spacing:1px;margin-bottom:34px}.brandmark{font-size:35px;color:var(--accent)}.brand span{color:var(--accent)}.brand small{display:block;font-size:9px;margin-top:6px;color:var(--dim)}.navlabel{color:#788c9b;padding-left:10px;margin-bottom:8px}#nav{display:grid;gap:3px;overflow:auto}#nav button{display:flex;gap:12px;align-items:center;text-align:left;background:transparent;border:0;border-left:2px solid transparent;border-radius:0;color:#aebdca;padding:11px 10px;font-size:13px}#nav button b{font-family:monospace;color:#66879a;font-size:12px;min-width:24px}#nav button.active{background:#1b2b36;border-left-color:var(--accent);color:#fff}#nav button.active b{color:var(--accent)}.sidebarfoot{margin-top:auto;padding-top:20px;font-size:9px;color:var(--accent)}.sidebarfoot small{display:block;font-size:9px;margin:7px 0}.statusdot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--accent);margin-right:4px;box-shadow:0 0 12px var(--accent)}header{position:sticky;top:0;z-index:10;background:#101923f0;backdrop-filter:blur(12px);border-bottom:1px solid var(--line);min-height:65px;padding:12px 25px;display:flex;align-items:center;justify-content:space-between;gap:12px}.crumb{color:var(--dim)}.crumb span{color:#536779}.crumb b{color:var(--text)}.headtools,.row,.actions,.chips{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.headtools button{font-size:12px;padding:6px 10px}#menu{display:none}main{max-width:1440px;margin:auto;padding:28px 30px 40px;min-height:80vh}footer{border-top:1px solid var(--line);color:var(--dim);font-size:12px;padding:18px 30px}footer span{color:#657b8a}.hero{position:relative;isolation:isolate;min-height:390px;overflow:hidden;border:1px solid #3b5262;background:#0f1b26;display:flex;align-items:center;justify-content:space-between;padding:32px}.hero-copy{position:relative;z-index:2;width:48%;max-width:530px}.hero-copy p{color:#bbcbd8;max-width:480px}.hero-scene{width:57%;position:absolute;right:0;bottom:0;top:0;display:grid;place-items:center;mask-image:linear-gradient(90deg,transparent,#000 16%)}.hero-scene svg{width:100%;height:100%;object-fit:contain}.scan{animation:scan 6s ease-in-out infinite}.float{animation:float 5s ease-in-out infinite;transform-origin:center}.pulse{animation:pulse 3s ease-in-out infinite}.hero:after{content:"";pointer-events:none;position:absolute;inset:0;background:linear-gradient(90deg,#111e2b 3%,transparent 64%);z-index:1}.metrics{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-top:0;background:#16212c}.metric{padding:16px 20px;border-right:1px solid var(--line)}.metric:last-child{border:0}.metric strong{display:block;font-size:27px;font-weight:600;font-variant-numeric:tabular-nums}.metric label{color:var(--dim)}.sectionhead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin:25px 0 12px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.two{grid-template-columns:repeat(2,minmax(0,1fr))}.panel,.tile{border:1px solid var(--line);background:var(--panel);padding:19px;border-radius:5px;min-width:0}.tile{position:relative;overflow:hidden;min-height:150px;text-align:left;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;transition:transform .18s,border-color .18s}.tile:hover{transform:translateY(-2px);border-color:var(--accent)}.tile .mono{color:var(--accent);font-size:10px}.tile strong{font-size:18px}.tile small{font-weight:400;letter-spacing:0}.panel>h3{border-bottom:1px solid var(--line);padding-bottom:10px}.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:16px}.stack{display:grid;gap:12px}.visual{position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 70%,#1b4755,#10202e 65%);min-height:180px;border:1px solid var(--line)}.visual svg{width:100%;max-height:280px;display:block}.visual .tag{position:absolute;bottom:5px;left:10px;font-size:9px}.stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);margin:12px 0}.stats>div{background:#14212c;padding:12px}.stats strong{display:block}.clue{border:1px solid var(--line);border-left:3px solid #7899a8;background:#182734;padding:12px;margin:8px 0}.choice{width:100%;text-align:left;margin:4px 0;font-weight:500}.choice.selected,.chips .active{border-color:var(--accent);background:#244b49}.choice.correct{background:#224d41;border-color:#7de3bc}.choice.wrong{background:#4e313b;border-color:var(--red)}.feedback{border:1px solid #47776f;background:#183833;padding:17px;margin-top:14px}.warning{border-left:3px solid var(--amber);padding:10px 13px;background:#3b3024;color:#f5d9aa}.score{color:var(--accent);font-size:21px;font-weight:700}.progress{height:4px;background:#2d4050;margin:12px 0}.progress span{display:block;background:var(--accent);height:100%;transition:width .25s}.board{position:relative;isolation:isolate;display:grid;grid-template-columns:1fr 1fr;gap:64px;padding:20px;background-color:#111a23;background-image:radial-gradient(#3b4d59 1px,transparent 1px);background-size:17px 17px;border:1px solid var(--line);min-height:330px}.board svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}.boardcol{display:grid;gap:12px;align-content:start;z-index:1;min-width:0}.evidence{background:#e3d6b5;color:#28313a;padding:13px;box-shadow:4px 5px 0 #0005;border-radius:0;border:0;text-align:left;overflow-wrap:anywhere;cursor:grab;position:relative}.evidence:before{content:"";position:absolute;right:8px;top:5px;width:9px;height:9px;background:#b95848;border-radius:50%;box-shadow:1px 2px 3px #0007}.evidence.selected{outline:3px solid var(--accent)}.hyp{border:1px solid #587388;background:#203747;color:var(--text);text-align:left;padding:14px;min-height:76px}.hyp.linked{border-color:var(--amber)}.hyp.dragover{outline:2px dashed var(--accent)}.stationlist{display:grid;gap:7px}.stationlist button{text-align:left;display:flex;align-items:center;gap:10px}.stationlist button.active{border-color:var(--accent);color:var(--accent)}.stationlist button small{margin-left:auto}.lab-layout{display:grid;grid-template-columns:235px minmax(0,1fr);gap:15px}.lab-screen{background:#101a24;border:1px solid #45606f;padding:14px;min-height:250px}.lab-screen svg{width:100%;max-height:320px;display:block}.lab-controls{margin:12px 0;display:flex;align-items:center;gap:8px;flex-wrap:wrap}.lab-controls input{width:150px}.report{border:1px solid var(--line);padding:14px;background:#1b2b37}.report dl,.record dl{margin:0}dt{font-size:11px;letter-spacing:.4px;color:#9fb4c5;margin-top:8px}dd{margin:0}.record h3{color:var(--text)}.record{border-top:2px solid #5f9d9f}.search{width:min(100%,450px)}.field{display:flex;flex-direction:column;gap:5px;min-width:0}.field input,.field select{width:100%}.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;position:relative}.flow button{text-align:left;min-height:110px;position:relative}.flow button:not(:last-child):after{content:'→';position:absolute;right:-11px;top:45%;color:var(--amber);z-index:1}.flow button.active{border-color:var(--accent)}.tablewrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px}th,td{padding:12px;text-align:left;border-bottom:1px solid var(--line)}th{color:var(--dim);font-size:12px}.qrbox{background:white;display:inline-block;padding:10px;color:#111}.qrbox canvas{display:block;max-width:100%;height:auto}dialog{max-width:min(640px,94vw);border:1px solid #517181;background:var(--panel);color:var(--text);padding:24px;border-radius:8px}dialog::backdrop{background:#000a}#closeDialog{margin-top:15px}.empty{padding:30px;text-align:center;color:var(--dim)}.spacer{flex:1}.nowrap{white-space:nowrap}.notice{font-size:12px;color:var(--dim);margin-top:8px}.patient-svg{background:#14212c;max-height:180px}.smallimg{max-height:210px}.compact{font-size:13px}.rule{height:1px;background:var(--line);margin:15px 0}@keyframes scan{0%,100%{transform:translateY(-45px);opacity:.3}50%{transform:translateY(90px);opacity:.8}}@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}@keyframes pulse{0%,100%{opacity:.5}50%{opacity:1}}@media(max-width:1050px){.shell{margin-left:202px}#sidebar{width:202px}main{padding:20px}.hero{padding:25px}.hero-copy{width:56%}.hero-scene{width:58%}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.lab-layout{grid-template-columns:190px minmax(0,1fr)}}@media(max-width:760px){#sidebar{transform:translateX(-100%);transition:transform .2s;width:238px;box-shadow:10px 0 30px #0007}#sidebar.open{transform:translateX(0)}.shell{margin-left:0}#menu{display:inline-block}.crumb{display:none}header{padding:9px 12px;flex-wrap:wrap}.headtools{gap:5px}.headtools button{font-size:11px;padding:6px}.hero{min-height:0;display:block;padding:20px}.hero-copy{width:100%;max-width:none}.hero-scene{position:relative;width:100%;height:230px;mask-image:none;margin-top:15px}.hero:after{display:none}.metrics{grid-template-columns:repeat(2,1fr)}.metric{border-bottom:1px solid var(--line)}main{padding:14px}.split,.lab-layout{grid-template-columns:1fr}.stationlist{grid-template-columns:repeat(2,1fr)}.stationlist button{font-size:12px;align-items:start}.stationlist button small{display:none}.board{gap:16px;padding:10px}.boardcol{gap:8px}.board .evidence,.board .hyp{font-size:12px;padding:10px;min-height:65px}.flow{grid-template-columns:repeat(2,1fr)}.flow button:after{display:none}.sectionhead{flex-wrap:wrap}.metric strong{font-size:23px}footer{padding:14px}.stats{grid-template-columns:1fr}.tile{min-height:130px}.grid{gap:8px}.panel{padding:13px}}@media(max-width:420px){.grid:not(.two){grid-template-columns:1fr}.headtools button{padding:6px 8px}.hero-scene{height:185px}.board{gap:11px}.board .evidence,.board .hyp{overflow-wrap:anywhere}.headtools{margin-left:auto}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+main{scroll-margin-top:76px}.evidence:hover:not(:disabled){background:#eee0bd;color:#28313a;border-color:transparent}.evidence:active{cursor:grabbing}.evidence:focus-visible{outline-color:#74e3d2}.headtools{flex-shrink:0}.panel+.grid{margin-top:14px}.boardcol>button:focus-visible{outline-offset:2px}
 
-:root{color-scheme:dark;--bg:#07131f;--panel:#112437;--text:#e6f0fa;--mut:#a2b8cb;--line:#29465c;--a:#55e3d1;--b:#76a9ff}*{box-sizing:border-box}body{background:radial-gradient(ellipse at 70% 0,#193a55 0,transparent 45%),var(--bg);color:var(--text);font:16px/1.65 system-ui,-apple-system,sans-serif}header{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(120deg,#091c2d,#122c44 60%,#17495c);border-bottom:1px solid #38677b;padding:38px max(20px,calc((100vw - 1040px)/2));min-height:230px}header h1,header p,header small{position:relative;z-index:1}header h1{max-width:680px;font-size:clamp(30px,5vw,50px)}header p{color:#c1d7e9}header small{color:var(--a)}main{max-width:1100px}nav{position:relative;z-index:4;gap:8px}button,select{background:#142b40;color:var(--text);border-color:#38546a;transition:transform .18s,background .18s,box-shadow .18s}button:hover:not(:disabled){background:#203c52;transform:translateY(-2px)}button.active,button.primary{background:#64ded1;color:#082b36;border-color:#64ded1;box-shadow:0 5px 18px #35cbbb25}button.primary:hover:not(:disabled){background:#9df5e9}button:disabled{opacity:.48}button:focus-visible,select:focus-visible{outline:3px solid #80d5ff;outline-offset:2px}.panel,.result{background:linear-gradient(145deg,#172e44,#101f31);border:1px solid var(--line);box-shadow:0 14px 35px #0003;border-radius:18px}.result{border-top:3px solid #48cfc2;transition:transform .22s,box-shadow .22s}.result:hover{transform:translateY(-4px) rotateX(1deg);box-shadow:0 18px 30px #0006}.muted,dt{color:var(--mut)}.type{color:var(--a)}a{color:#8edbff;overflow-wrap:anywhere}.correct{background:#15483f;border:2px solid #5ce8ba}.wrong{background:#482d35;border:2px solid #f19d9d}#feedback{background:#173b46;border-color:#5ad9d0}.hero-orbit{position:absolute;z-index:0;right:3%;top:1%;width:300px;height:240px;perspective:650px;pointer-events:none;opacity:.8}.orb{position:absolute;inset:35px 50px;border:1px solid #73f4e5a0;border-radius:50%;box-shadow:0 0 30px #32d8da35,inset 0 0 24px #32d8da35;animation:orbit 13s linear infinite;transform-style:preserve-3d}.orb:nth-child(2){animation:orbit2 10s linear infinite;inset:25px 30px;border-color:#82a8ff90}.orb:nth-child(3){animation:orbit3 15s linear infinite;inset:48px 22px;border-color:#52bdce60}.micro{position:absolute;width:112px;height:50px;left:95px;top:90px;border-radius:40px;background:radial-gradient(ellipse at 28% 22%,#a1f7dc,#33bfa9 36%,#11667b 74%);border:2px solid #b2fff8a0;box-shadow:0 13px 25px #0008,inset 0 -5px 12px #07394d,0 0 24px #60f4d55a;animation:float 6s ease-in-out infinite;transform:rotate(-23deg)}.micro:before{content:'';position:absolute;inset:8px;border:1px dashed #c3fff7a0;border-radius:30px;background:repeating-linear-gradient(112deg,transparent 0 9px,#075e7330 10px 12px)}.micro:after{content:'';position:absolute;left:97px;top:16px;width:70px;height:28px;border-top:2px solid #70e9d9;border-radius:70%}.particle{position:absolute;background:#9de7ff;width:5px;height:5px;border-radius:100%;box-shadow:0 0 14px #8bd6ff;animation:float 4s ease-in-out infinite}.hero-orbit .particle:nth-last-child(1){top:50px;left:52px}.hero-orbit .particle:nth-last-child(2){top:170px;left:245px;animation-delay:-2s}.hero-orbit .particle:nth-last-child(3){top:60px;left:238px;animation-delay:-1s}@keyframes orbit{from{transform:rotateX(62deg) rotateZ(0)}to{transform:rotateX(62deg) rotateZ(360deg)}}@keyframes orbit2{from{transform:rotateY(65deg) rotateZ(0)}to{transform:rotateY(65deg) rotateZ(360deg)}}@keyframes orbit3{from{transform:rotateX(35deg) rotateY(30deg) rotateZ(0)}to{transform:rotateX(35deg) rotateY(30deg) rotateZ(360deg)}}@keyframes float{0%,100%{translate:0 0}50%{translate:0 -10px}}.ghead{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.ghead h2{font-size:clamp(22px,4vw,32px)}.ghead p{margin:0}.game-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:16px;align-items:start}.visual{position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 35%,#275b70,#0a1c2c 75%);border:1px solid #40657a;border-radius:16px;perspective:850px;min-height:225px}.visual svg{width:100%;display:block;transform-style:preserve-3d;animation:float 6s ease-in-out infinite;filter:drop-shadow(0 14px 12px #0007)}.visual .tag{position:absolute;bottom:8px;left:12px;color:#bceeea;font-size:11px;letter-spacing:1px}.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}.stats div{background:#0c2031;border:1px solid #2d4b60;padding:10px;border-radius:12px}.stats small{letter-spacing:.5px;color:#a2b8cb;font-size:11px}.stats strong{display:block;color:#aef7ef}.meter{height:7px;background:#0b1a29;border-radius:20px;overflow:hidden;margin:12px 0}.meter span{display:block;background:linear-gradient(90deg,#45d6c7,#85b4ff);height:100%;transition:width .3s}.clue{background:#10283d;border:1px solid #35556a;border-left:3px solid #6ddfd0;padding:12px 14px;border-radius:10px;margin:9px 0}.clue h3{font-size:15px;color:#86e7dc;margin:0 0 4px}.clue p{margin:0}.choice{display:block;width:100%;text-align:left;margin:7px 0;font-weight:500}.choice.selected{border:2px solid #73bbff;background:#204963}.choice.correct{border:2px solid #5ce8ba;background:#15483f}.choice.wrong{border:2px solid #f19d9d;background:#482d35}.answerblock{margin-top:14px;padding:14px;background:#0c2030;border-radius:12px;border:1px solid #335a6b}.answerblock h3{font-size:17px}.feedbackbox{padding:16px;border:1px solid #477789;background:#143044;border-radius:14px;margin-top:15px}.feedbackbox p{margin:8px 0}.feedbackbox strong{color:#a6f5e5}.scorepill{background:#0d2335;border:1px solid #47677c;border-radius:30px;padding:7px 14px;white-space:nowrap}.resultrow{display:grid;grid-template-columns:1fr auto;gap:12px;border-bottom:1px solid #30485c;padding:9px 0}.subtle{font-size:13px;color:var(--mut)}#game h3{margin-top:8px}.nowrap{white-space:nowrap}@media(max-width:760px){.game-layout{grid-template-columns:1fr}.hero-orbit{opacity:.3;right:-95px}.visual{max-height:250px}.visual svg{height:240px}.ghead{align-items:flex-start}header{min-height:190px}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
-</style><body><header><div class="hero-orbit" aria-hidden="true"><div class="orb"></div><div class="orb"></div><div class="orb"></div><div class="micro"></div><span class="particle"></span><span class="particle"></span><span class="particle"></span></div><small>FOOD MICROBIOLOGY / LEARNING LAB</small><h1>Foodborne Pathogen<br>Symptom Explorer</h1><p>Think like a food microbiologist · Interactive learning lab V2</p></header><main><nav><button id="et" class="active">01 / Symptom Explorer</button><button id="qt">02 / Case Challenge</button><button id="gt">03 / Outbreak Investigation</button></nav><p class="muted">ใช้กับกรณีศึกษาสมมติในชั้นเรียนเท่านั้น ไม่ใช่เครื่องมือวินิจฉัยผู้ป่วยจริง</p><section id="explore"><div class="panel"><h2>เลือกอาการเด่น</h2><div id="chips" class="chips"></div><div class="filters"><label>ระยะฟักตัว<select id="time"><option value="all">ทุกช่วงเวลา</option><option value="0,6">0–6 ชั่วโมง</option><option value="6,24">6–24 ชั่วโมง</option><option value="24,72">1–3 วัน</option><option value="72,168">3–7 วัน</option><option value="168,Infinity">7 วันขึ้นไป</option></select></label><label>กลุ่มเชื้อ<select id="cat"><option value="all">ทุกกลุ่ม</option><option>แบคทีเรีย</option><option>ไวรัส</option><option>ปรสิต</option></select></label></div><div class="actions"><strong id="count" role="status"></strong><button id="clear">ล้างตัวกรอง</button></div><p class="muted">แสดงช่วงเวลาที่ซ้อนทับกัน ไม่จัดอันดับความน่าจะเป็น และไม่ตัดสาเหตุอื่นออก</p></div><div id="results" class="grid"></div></section><section id="quiz" hidden><div class="panel"><div class="type" id="progress"></div><h2 id="title"></h2><p id="story"></p><strong id="question"></strong><div id="options"></div><div id="feedback" role="status" hidden></div><div class="actions"><button id="prev">ก่อนหน้า</button><strong id="score"></strong><button id="next" class="primary">ถัดไป</button></div><button id="restart" style="margin-top:12px">เริ่มใหม่</button></div></section><section id="game" hidden><div class="panel"><div class="ghead"><div><div class="type">MISSION 03 / OUTBREAK INVESTIGATION</div><h2>Foodborne Outbreak Investigation</h2><p class="muted">สวมบทบาทนักจุลชีววิทยาทางอาหาร • เปิดหลักฐาน • ตั้งสมมติฐาน • อธิบายกลไก</p></div><button id="greset">เริ่มเกมใหม่</button></div><div class="meter" aria-hidden="true"><span id="gbar"></span></div><div class="ghead"><span id="gprogress" class="type"></span><span id="gscore" class="scorepill" aria-live="polite"></span></div><div id="gplay"><div class="game-layout"><div><div id="gvisual" class="visual"></div><div class="stats"><div><small>INCUBATION</small><strong id="gtime"></strong></div><div><small>KEY SYMPTOMS</small><strong id="gsym"></strong></div></div><p class="subtle">ภาพประกอบเป็นภาพวาดจำลอง ไม่ใช่ผลตรวจจริง ข้อมูลผู้ป่วยทุกกรณีเป็นข้อมูลสมมติ</p></div><div><h2 id="gtitle"></h2><div id="gclues"></div><button id="gopen" class="primary">เปิดหลักฐานถัดไป</button><div id="gquestions" hidden><div class="answerblock"><h3>1. สมมติฐานใดเหมาะสมที่สุด?</h3><div id="gopts"></div></div><div class="answerblock"><h3>2. กลไกหรือเหตุผลใดสนับสนุนคำตอบมากที่สุด?</h3><div id="gmopts"></div></div><button id="gsubmit" class="primary" style="margin-top:14px">ส่งคำตอบและตรวจหลักฐาน</button></div><div id="gfeedback" class="feedbackbox" aria-live="polite" hidden></div></div></div><div class="actions"><button id="gprev">ย้อนดูกรณีก่อนหน้า</button><button id="gnext" class="primary">กรณีถัดไป</button></div></div><div id="gdone" hidden><h2>Mission complete</h2><p id="gfinal"></p><div id="greview"></div><button id="gagain" class="primary" style="margin-top:16px">เริ่มภารกิจใหม่</button></div></div></section><footer class="panel muted"><strong>เอกสารอ้างอิงและข้อจำกัด</strong><p>ระยะฟักตัวใช้กรอบตารางสอบสวนการระบาด CDC (30 ก.ค. 2025) อาการและช่วงเวลาอาจซ้อนทับกันได้ แหล่งอาหารและกลไกเป็นตัวอย่างเพื่อการสอน ไม่ใช่เกณฑ์ยืนยันเชื้อ กรณีศึกษาทั้งหมดเป็นเรื่องสมมติ คะแนนอยู่ในหน้านี้เท่านั้น ไม่ส่งผลให้ผู้สอนและไม่เก็บข้อมูลส่วนตัว</p><a href="https://www.cdc.gov/foodborne-outbreaks/php/confirming-cause/index.html">CDC — Confirming an Etiology in Foodborne Outbreaks</a><br><a href="https://www.cdc.gov/food-safety/signs-symptoms/index.html">CDC — Food Poisoning Symptoms</a><br><a href="https://www.fda.gov/food/foodborne-pathogens/bad-bug-book-second-edition">FDA — Bad Bug Book</a><br><a href="https://openstax.org/books/microbiology/pages/24-3-bacterial-infections-of-the-gastrointestinal-tract">OpenStax — Bacterial Infections of the GI Tract</a><br><a href="https://www.cdc.gov/foodborne-outbreaks/outbreak-basics/investigation-steps.html">CDC — Outbreak Investigation Steps</a><p>ภาพอาหารและจุลินทรีย์เป็นกราฟิก SVG/CSS ที่สร้างขึ้นสำหรับกิจกรรม ไม่ใช่ภาพถ่ายหรือหลักฐานจริง คะแนนเกมประเมินเพื่อการเรียนรู้เท่านั้น ไม่ได้จัดเก็บหรือส่งคะแนนส่วนกลาง</p></footer></main><script>
+</style></head><body>
+<aside id="sidebar"><div class="brand"><span class="brandmark">◈</span><div>FOOD<span>LAB</span><small>INVESTIGATION STUDIO</small></div></div><div class="navlabel">WORKSPACE</div><nav id="nav"></nav><div class="sidebarfoot"><div class="statusdot"></div> SIMULATION ENVIRONMENT <small>V3.0 / LOCAL SESSION</small></div></aside>
+<div class="shell"><header><button id="menu" aria-label="เมนู">☰</button><div class="crumb">FOOD MICROBIOLOGY <span>/</span> <b id="crumb">Operations</b></div><div class="headtools"><button id="audio" aria-pressed="false">♬ Ambient off</button><button id="level">Basic</button><button id="teamLink">Group mode</button></div></header><main id="main" tabindex="-1"></main><footer>EDUCATIONAL SIMULATION <span>•</span> กรณีศึกษาและผลตรวจสมมติ ไม่ใช่เครื่องมือวินิจฉัยโรค <span>•</span> คะแนนเก็บในเบราว์เซอร์นี้เท่านั้น</footer></div>
+<dialog id="dialog"><div id="dialogContent"></div><button id="closeDialog" class="secondary">ปิด</button></dialog><noscript>กรุณาเปิดใช้งาน JavaScript เพื่อใช้กิจกรรม</noscript><script>
+
 const labels=['ทั้งหมด','อาเจียนเฉียบพลัน','ถ่ายเป็นน้ำ','ถ่ายเป็นเลือด','อาการทางระบบประสาท','ตัวเหลือง ตาเหลือง','ไข้เด่น','ท้องเสียเรื้อรัง'];
 // name, category, hours min/max, range, symptom indexes, food, mechanism, clue
 const D=[
@@ -22,7 +26,6 @@ const D=[
 ['<i>Giardia duodenalis</i>','ปรสิต',72,600,'3–25 วัน',[2,7],'น้ำและอาหารปนเปื้อน','Malabsorption / brush border dysfunction','ท้องอืด อุจจาระมันได้'],
 ['<i>Cyclospora cayetanensis</i>','ปรสิต',24,336,'1–14 วัน',[2,7],'ผักและผลไม้สดปนเปื้อน','Intestinal epithelial infection','อาการอาจกลับเป็นซ้ำ'],
 ['<i>Salmonella</i> Typhi','แบคทีเรีย',72,1440,'3–60 วัน (มัก 7–14 วัน)',[6],'อาหารและน้ำปนเปื้อนอุจจาระมนุษย์','Systemic dissemination','ไข้ต่อเนื่อง ไม่จำเป็นต้องท้องเสีย']];
-const $=x=>document.getElementById(x);let sel=0;function render(){ $('chips').innerHTML=labels.map((x,i)=>`<button data-s="${i}" aria-pressed="${i===sel}" class="${i===sel?'active':''}">${x}</button>`).join('');document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{sel=+b.dataset.s;render()});let [lo,hi]=$('time').value==='all'?[0,Infinity]:$('time').value.split(',').map(Number);let rows=D.filter(d=>(!sel||d[5].includes(sel))&&d[2]<=hi&&d[3]>=lo&&($('cat').value==='all'||$('cat').value===d[1]));$('count').textContent=`${rows.length} รายการสำหรับเปรียบเทียบ`;$('results').innerHTML=rows.map(d=>`<article class="result"><div class="type">${d[1]}</div><h3>${d[0]}</h3><dl><dt>INCUBATION</dt><dd>${d[4]}</dd><dt>FOOD ASSOCIATION</dt><dd>${d[6]}</dd><dt>PATHOGENESIS</dt><dd>${d[7]}</dd><dt>DISCUSSION CLUE</dt><dd>${d[8]}</dd></dl></article>`).join('')||'<div class="panel">ไม่พบรายการในชุดข้อมูลนี้ ลองเปลี่ยนตัวกรอง ไม่ได้หมายความว่าไม่มีสาเหตุอื่น</div>'} $('time').onchange=render;$('cat').onchange=render;$('clear').onclick=()=>{sel=0;$('time').value=$('cat').value='all';render()};
 const Q=[
 ['กรณี 1 · ข้าวผัด','นิสิตหลายคนอาเจียนภายใน 2 ชั่วโมงหลังร่วมรับประทานข้าวผัด ไม่มีไข้เด่น','สมมติฐานใดเหมาะกับข้อมูลที่สุด?',['STEC','B. cereus (emetic)','Norovirus','Salmonella Typhi'],1,'ระยะฟักตัวสั้นและอาหารประเภทข้าวสนับสนุน cereulide ที่สร้างไว้ในอาหาร แต่ S. aureus ยังเป็นสมมติฐานทางเลือก'],
 ['กรณี 2 · งานจัดเลี้ยง','หลังรับประทานเนื้อและน้ำเกรวี 12 ชั่วโมง หลายคนถ่ายเหลวและปวดเกร็งท้อง อาเจียนไม่เด่น','กลไกใดสอดคล้องกับ C. perfringens มากที่สุด?',['ยับยั้งการหลั่ง acetylcholine','ทำลาย 28S rRNA','CPE สร้างรูบนเยื่อหุ้มเซลล์','กระตุ้น GC-C'],2,'CPE เกิดระหว่าง sporulation ในลำไส้และทำให้เยื่อบุเสียหาย อาการอาจซ้อนทับกับ B. cereus แบบ diarrheal'],
@@ -31,18 +34,1340 @@ const Q=[
 ['กรณี 5 · อาการทางระบบประสาท','ผู้ป่วยสมมติเห็นภาพซ้อน กลืนลำบาก และกล้ามเนื้ออ่อนแรง หลังอาหารบรรจุปิดสนิทที่เก็บรักษาไม่เหมาะสมประมาณ 24 ชั่วโมง','กลไกใดสอดคล้องกับอาการ?',['การกระตุ้น cAMP','การยับยั้ง acetylcholine release','การสร้าง actin pedestal','การทำลาย microvilli'],1,'Botulinum neurotoxin รบกวนการปล่อย acetylcholine ที่ neuromuscular junction; ในสถานการณ์จริงอาการนี้เป็นภาวะฉุกเฉิน'],
 ['กรณี 6 · ดีซ่าน','ประมาณ 4 สัปดาห์หลังรับประทานหอยจากแหล่งน้ำที่อาจปนเปื้อน ผู้ป่วยสมมติอ่อนเพลีย ปัสสาวะเข้ม และตาเหลือง','สมมติฐานใดเหมาะสมที่สุด?',['Norovirus','Vibrio cholerae','Hepatitis A virus','ETEC'],2,'HAV สัมพันธ์กับการอักเสบของตับและระยะฟักตัวหลายสัปดาห์ แต่ต้องยืนยันด้วยหลักฐานทางคลินิกและห้องปฏิบัติการ'],
 ['กรณี 7 · ข้อจำกัด','นิสิตพบว่าอาการถ่ายเป็นน้ำและระยะฟักตัว 18 ชั่วโมง ตรงกับเชื้อหลายชนิด','ควรทำอย่างไรต่อ?',['พิจารณาอาหารร่วม ประวัติสัมผัส และหลักฐานห้องปฏิบัติการ','สรุปชนิดเชื้อจากระยะฟักตัวเพียงอย่างเดียว','ตัดเชื้ออื่นออกทั้งหมด','สรุปว่าเป็นการสร้างสารพิษในอาหารเสมอ'],0,'อาการและระยะฟักตัวช่วยตั้งสมมติฐาน แต่ไม่ใช่หลักฐานยืนยันเชื้อ']];
-let idx=0,ans={};function quiz(){let q=Q[idx],v=ans[idx];$('progress').textContent=`CASE ${idx+1} / ${Q.length}`;$('title').textContent=q[0];$('story').textContent=q[1];$('question').textContent=q[2];$('options').innerHTML=q[3].map((o,i)=>`<button class="opt ${v!==undefined&&i===q[4]?'correct':v===i?'wrong':''}" data-i="${i}" ${v!==undefined?'disabled':''}>${String.fromCharCode(65+i)}. ${o}</button>`).join('');document.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{ans[idx]=+b.dataset.i;quiz()});$('feedback').hidden=v===undefined;$('feedback').textContent=v===undefined?'':`${v===q[4]?'ถูกต้อง':'คำตอบที่เหมาะสมที่สุด: '+String.fromCharCode(65+q[4])} — ${q[5]}`;$('prev').disabled=idx===0;$('next').disabled=v===undefined;$('score').textContent=`คะแนน ${Q.filter((c,i)=>ans[i]===c[4]).length}/${Q.length}`;$('next').textContent=idx===Q.length-1?'จบกิจกรรม':'ถัดไป'}$('prev').onclick=()=>{if(idx>0){idx--;quiz()}};$('next').onclick=()=>{if(ans[idx]!==undefined){if(idx<Q.length-1){idx++;quiz()}else{$('feedback').hidden=false;$('feedback').textContent='จบกิจกรรม — คะแนน '+Q.filter((c,i)=>ans[i]===c[4]).length+'/'+Q.length+' คะแนน'}}};$('restart').onclick=()=>{idx=0;ans={};quiz()};function tab(e){$('explore').hidden=!e;$('quiz').hidden=e;$('et').classList.toggle('active',e);$('qt').classList.toggle('active',!e);$('et').setAttribute('aria-pressed',e);$('qt').setAttribute('aria-pressed',!e)}$('et').onclick=()=>tab(true);$('qt').onclick=()=>tab(false);render();quiz();tab(true);
 const GAME=[["01", "ข้าวผัดหลังงานกีฬา", "rice", "2 ชั่วโมง", "อาเจียนมาก คลื่นไส้ ไม่มีไข้เด่น", "หลังงานกีฬา นิสิตหลายคนมีอาการอย่างรวดเร็วหลังมื้อกลางวัน", "ผู้กินข้าวผัดป่วย 18/24 คน เทียบกับผู้ไม่ได้กิน 2/20 คน", "ข้าวผัดเป็นอาหารร่วมที่เด่นที่สุดในกลุ่มผู้ป่วย; ไม่มีข้อมูลยืนยันชนิดเชื้อในระยะแรก", ["Bacillus cereus (emetic)", "Staphylococcus aureus", "Norovirus", "ETEC"], 0, ["สารพิษที่สร้างไว้ในอาหารกระตุ้นการอาเจียน", "การบุกรุกเยื่อบุลำไส้ใหญ่", "การยับยั้งการสร้างโปรตีนในไต", "การสร้างแผลที่กระเพาะอาหาร"], 0, "ระยะเริ่มอาการสั้นและความสัมพันธ์กับอาหารประเภทข้าวสนับสนุน B. cereus แบบ emetic ซึ่งสร้าง cereulide ไว้ในอาหารก่อนบริโภค อัตราป่วยในกลุ่มกินข้าวผัดเท่ากับ 75% เทียบกับ 10% ในกลุ่มไม่ได้กิน (ข้อมูลสมมติ) จึงสนับสนุนข้าวผัดเป็นอาหารที่ควรสอบสวน แต่ยังไม่ยืนยันสาเหตุ", "S. aureus ก็ทำให้อาเจียนเร็วจากสารพิษที่สร้างไว้ในอาหาร จึงแยกด้วยอาการอย่างเดียวไม่ได้", "ผลจำลอง: พบ cereulide ในอาหารข้าวผัดที่สัมพันธ์กับการป่วย", "ควบคุมเวลาและอุณหภูมิของอาหารปรุงสุก; ไม่อาศัยการอุ่นซ้ำเพียงอย่างเดียว"], ["02", "ขนมครีมในงานเลี้ยง", "cake", "3 ชั่วโมง", "อาเจียน ปวดเกร็งท้อง อาจถ่ายเหลว", "แขกในงานเลี้ยงหลายคนอาเจียนหลังรับประทานขนม", "ผู้ที่กินขนมครีมมีอาการมากกว่ากลุ่มที่ไม่กิน; พบประวัติการสัมผัสอาหารหลังปรุง", "ขนมครีมมีความสัมพันธ์กับอาการ แต่ข้อมูลนี้ยังไม่ระบุชนิดสารพิษ", ["B. cereus (diarrheal)", "Salmonella Typhi", "Staphylococcus aureus", "Campylobacter jejuni"], 2, ["การทำลาย 28S rRNA", "การสร้าง enterotoxin ไว้ในอาหาร", "การบุกรุกเยื่อบุผ่าน T3SS", "การหลั่งกรดในกระเพาะเพิ่มขึ้น"], 1, "อาการเริ่มเร็วและอาเจียนเด่นสนับสนุน staphylococcal food poisoning จาก enterotoxin ที่สร้างไว้ก่อนบริโภค", "B. cereus แบบ emetic อาจมีอาการคล้ายกัน และอาหารเพียงชนิดเดียวไม่ใช่หลักฐานยืนยัน", "ผลจำลอง: ตรวจพบ staphylococcal enterotoxin ในขนมที่สัมพันธ์กับการป่วย", "สุขลักษณะผู้สัมผัสอาหารและการควบคุมอุณหภูมิอาหารพร้อมบริโภค"], ["03", "มื้อจัดเลี้ยงขนาดใหญ่", "gravy", "12 ชั่วโมง", "ถ่ายเหลว ปวดเกร็งท้อง อาเจียนไม่เด่น", "หลังมื้อเย็นแบบบุฟเฟต์ มีผู้ป่วยหลายคน", "ผู้ป่วยส่วนใหญ่รับประทานเนื้อกับน้ำเกรวีจากภาชนะเดียวกัน", "ประวัติอาหารจัดเลี้ยงและระยะฟักตัวสอดคล้องกับหลายสาเหตุ; ยังไม่มีผลยืนยัน", ["Clostridium botulinum", "B. cereus (emetic)", "Hepatitis A virus", "Clostridium perfringens"], 3, ["สารพิษ CPE ทำให้เยื่อหุ้มเซลล์เกิดรู", "Shiga toxin ทำลายไรโบโซม", "BoNT ยับยั้ง acetylcholine release", "LT ทำให้ cAMP เพิ่มขึ้น"], 0, "C. perfringens เป็นสมมติฐานเด่นจากเนื้อและน้ำเกรวี อาการถ่ายเหลวและปวดท้อง; CPE เกี่ยวข้องกับการสร้างสปอร์ในลำไส้", "B. cereus แบบ diarrheal มีช่วงฟักตัวและอาการซ้อนทับกัน", "ผลจำลอง: พบ C. perfringens enterotoxin ในตัวอย่างจากผู้ป่วยที่เกี่ยวข้อง", "ควบคุมการทำเย็นและเก็บร้อนของอาหารปรุงสุกตามมาตรฐานที่เกี่ยวข้อง"], ["04", "เบอร์เกอร์และภาวะแทรกซ้อน", "burger", "3 วัน", "ปวดท้องมาก ถ่ายเป็นเลือด", "ผู้ป่วยสมมติรับประทานเนื้อบดที่ปรุงไม่สุก", "ผู้ป่วยอีกหลายรายแจ้งว่ารับประทานอาหารจากร้านเดียวกัน", "ต่อมาพบภาวะเม็ดเลือดแดงแตก เกล็ดเลือดต่ำ และไตบาดเจ็บ", ["Campylobacter jejuni", "STEC", "ETEC", "Shigella spp."], 1, ["LT และ STa รบกวนการขนส่งไอออน", "การสร้าง biofilm บริเวณเยื่อบุ", "Shiga toxin ทำให้หลอดเลือดขนาดเล็กบาดเจ็บ", "Cereulide กระตุ้นการอาเจียน"], 2, "อาการถ่ายเป็นเลือดและ HUS triad สนับสนุน STEC; Shiga toxin ยับยั้งการสังเคราะห์โปรตีนและเกี่ยวข้องกับ endothelial injury", "Shigella และ Campylobacter ทำให้ถ่ายเป็นเลือดได้; HUS ยังมีสาเหตุอื่นได้", "ผลจำลอง: เชื้อ E. coli จากผู้ป่วยมี stx2 และข้อมูลจีโนมเชื่อมโยงกับเนื้อบดที่สงสัย", "ป้องกันการปนเปื้อนและปรุงเนื้อบดให้สุกตามคำแนะนำด้านความปลอดภัยอาหาร"], ["05", "งานเลี้ยงไก่ย่าง", "chicken", "3 วัน", "ไข้ ปวดท้อง ท้องเสีย บางรายมีเลือดปน", "กลุ่มผู้ร่วมงานรับประทานไก่ย่างและเครื่องเคียง", "พบประวัติการสัมผัสอาหารดิบกับอาหารพร้อมบริโภคในครัว", "ผลจำลองในผู้ป่วยรายหนึ่งภายหลังมีอาการอ่อนแรงแบบ GBS; ยังต้องยืนยันสาเหตุ", ["Campylobacter jejuni", "ETEC", "B. cereus (emetic)", "Vibrio cholerae"], 0, ["การอักเสบในลำไส้ และ molecular mimicry ใน GBS", "สารพิษสร้างไว้ในอาหารทำให้อาเจียนทันที", "การยับยั้ง CFTR", "การทำลายเยื่อบุตับ"], 0, "สัตว์ปีก ระยะฟักตัว และ inflammatory diarrhea สนับสนุน Campylobacter; GBS หลังติดเชื้ออาจเกี่ยวข้องกับภูมิคุ้มกันที่เกิดปฏิกิริยาข้ามกับ gangliosides", "Salmonella เป็นสมมติฐานสำคัญเมื่อมีไข้และท้องเสียหลังรับประทานสัตว์ปีก", "ผลจำลอง: พบ C. jejuni ในตัวอย่างผู้ป่วยและมีหลักฐานระบาดวิทยาเชื่อมกับอาหาร", "แยกอาหารดิบและสุก ลดการปนเปื้อนข้าม และปรุงสัตว์ปีกให้สุก"], ["06", "ถ่ายเป็นน้ำในชุมชน", "water", "2 วัน", "ถ่ายเป็นน้ำปริมาณมาก ขาดน้ำ", "ผู้ป่วยหลายคนใช้น้ำจากแหล่งเดียวกันหลังเกิดปัญหาน้ำประปา", "ผู้ใช้น้ำแหล่งดังกล่าวมีอาการมากกว่ากลุ่มที่ใช้น้ำจากแหล่งอื่น", "ไม่มีเลือดปนเด่น และข้อมูลชี้ไปที่ secretory diarrhea", ["STEC", "Vibrio cholerae O1/O139", "EIEC", "Hepatitis A virus"], 1, ["Shiga toxin ยับยั้งการแปลรหัส", "CPE ทำให้เยื่อหุ้มเซลล์เกิดรู", "Tir–Intimin ทำให้เกิด A/E lesion", "Cholera toxin เพิ่ม cAMP และการหลั่ง Cl⁻"], 3, "การสูญเสียน้ำปริมาณมากและแหล่งน้ำร่วมสนับสนุน cholera; toxin รบกวน Gsα และเพิ่ม cAMP ทำให้การหลั่งไอออนและน้ำเพิ่มขึ้น", "ETEC ก็ทำให้ถ่ายเป็นน้ำจาก enterotoxins ได้; ต้องตรวจยืนยัน", "ผลจำลอง: ตรวจพบ toxigenic V. cholerae O1 ในตัวอย่างผู้ป่วย", "จัดหาน้ำสะอาด สุขาภิบาล และป้องกันการปนเปื้อนอาหาร; ภาวะขาดน้ำรุนแรงต้องรับการดูแลทันที"], ["07", "อาหารบรรจุปิดสนิท", "jar", "24 ชั่วโมง", "เห็นภาพซ้อน กลืนลำบาก กล้ามเนื้ออ่อนแรง", "ผู้ป่วยสมมติรับประทานอาหารบรรจุปิดสนิทที่ผ่านกระบวนการไม่เหมาะสม", "พบอาการทางระบบประสาทคล้ายกันในผู้ที่กินอาหารจากภาชนะเดียวกัน", "ลักษณะอ่อนแรงแบบลงจากส่วนบนของร่างกายเป็นข้อมูลสำคัญ", ["Norovirus", "Salmonella Typhi", "Clostridium botulinum", "B. cereus (diarrheal)"], 2, ["กระตุ้นการสร้าง cGMP", "ยับยั้งการหลั่ง acetylcholine ที่ปลายประสาท", "ยับยั้งการดูดซึมไขมัน", "กระตุ้น intestinal inflammation"], 1, "อาการของเส้นประสาทสมองและกล้ามเนื้ออ่อนแรงสัมพันธ์กับ botulinum neurotoxin ซึ่งขัดขวางการปล่อย acetylcholine", "อาการทางระบบประสาทมีสาเหตุอื่นได้ แต่สถานการณ์นี้ต้องพิจารณา botulism อย่างเร่งด่วน", "ผลจำลอง: ตรวจพบ botulinum neurotoxin ในอาหารที่เกี่ยวข้อง", "ใช้กระบวนการถนอมอาหารที่ผ่านการรับรอง; ในชีวิตจริงอาการต้องได้รับการรักษาฉุกเฉิน"], ["08", "สลัดในโรงอาหาร", "salad", "30 ชั่วโมง", "อาเจียนและถ่ายเป็นน้ำ", "นักเรียนหลายกลุ่มรับประทานอาหารพร้อมบริโภคที่โรงอาหาร", "พบผู้สัมผัสอาหารมีประวัติอาการทางเดินอาหาร และมีผู้ป่วยในกลุ่มที่ไม่ได้กินอาหารร่วมด้วย", "ข้อมูลสนับสนุนการแพร่ทั้งผ่านอาหารและระหว่างบุคคล", ["Norovirus", "Hepatitis A virus", "Salmonella Typhi", "STEC"], 0, ["การติดเชื้อไวรัสในระบบทางเดินอาหารรบกวนการทำงานของลำไส้", "การสร้าง cereulide ในอาหาร", "การทำลายหลอดเลือดที่ไตเป็นกลไกหลัก", "การแพร่ไปยังไขกระดูกเป็นกลไกหลัก"], 0, "อาเจียนร่วมกับถ่ายเป็นน้ำในช่วง 12–48 ชม. และการแพร่ระหว่างคนสนับสนุน norovirus", "แบคทีเรียและสารพิษหลายชนิดทำให้อาการคล้ายกันได้", "ผลจำลอง: ตรวจพบ norovirus RNA ในตัวอย่างผู้ป่วยหลายราย", "ล้างมือด้วยสบู่และน้ำ จัดการผู้สัมผัสอาหารที่ป่วยตามแนวทางสาธารณสุข"], ["09", "หอยกับอาการดีซ่าน", "oyster", "4 สัปดาห์", "อ่อนเพลีย ปัสสาวะเข้ม ตัวเหลืองตาเหลือง", "ผู้ป่วยสมมติหลายคนมีประวัติรับประทานหอยจากแหล่งเดียวกัน", "แหล่งน้ำมีประวัติความเสี่ยงจากสิ่งปฏิกูล; ต้องตรวจสอบแหล่งอาหารเพิ่มเติม", "ผลจำลองพบเอนไซม์ตับสูง ซึ่งสนับสนุนการบาดเจ็บของตับ", ["Vibrio parahaemolyticus", "Norovirus", "ETEC", "Hepatitis A virus"], 3, ["การสร้างรูบนเยื่อหุ้ม enterocyte", "การทำให้ actin เกิด pedestal", "การติดเชื้อและการตอบสนองอักเสบที่ตับ", "การยับยั้ง neuromuscular transmission"], 2, "ช่วงหลายสัปดาห์และดีซ่านสัมพันธ์กับ HAV ซึ่งก่อ hepatitis มากกว่ากระเพาะและลำไส้อักเสบเฉียบพลัน", "HEV และสาเหตุอื่นของ hepatitis เป็นสมมติฐานทางเลือก", "ผลจำลอง: พบ IgM anti-HAV ในผู้ป่วยหลายรายที่เกี่ยวข้องกับเหตุการณ์", "น้ำและสุขาภิบาลที่ปลอดภัย การปรุงอาหาร และวัคซีนตามคำแนะนำ"], ["10", "ไข้ต่อเนื่องหลังเดินทาง", "salad", "12 วัน", "ไข้ต่อเนื่อง ปวดศีรษะ อ่อนเพลีย", "กลุ่มผู้เดินทางมีประวัติบริโภคอาหารและน้ำจากแหล่งเดียวกัน", "สอบสวนพบความเสี่ยงการปนเปื้อนจากสิ่งปฏิกูลมนุษย์", "อาการเด่นเป็น systemic illness มากกว่าท้องเสียเฉียบพลัน", ["Non-typhoidal Salmonella", "Salmonella Typhi", "ETEC", "B. cereus (emetic)"], 1, ["การแพร่กระจายผ่านระบบน้ำเหลืองและเลือด", "สารพิษสร้างไว้ในอาหารทำให้อาเจียน", "การกระตุ้น GC-C ทำให้ถ่ายเป็นน้ำ", "การสร้าง biofilm แบบ stacked brick"], 0, "ไข้ต่อเนื่องหลังช่วงฟักตัวหลายวันและเส้นทางการปนเปื้อนจากมนุษย์สนับสนุน S. Typhi ซึ่งทำให้เกิด systemic infection", "ไข้ต่อเนื่องมีสาเหตุอื่นได้และต้องแยกจาก paratyphoid fever ด้วยผลตรวจ", "ผลจำลอง: แยก S. Typhi จากเลือดของผู้ป่วยและมีข้อมูลเชื่อมโยงการสัมผัส", "น้ำสะอาด สุขาภิบาล สุขลักษณะผู้สัมผัสอาหาร และวัคซีนตามข้อบ่งชี้"], ["11", "สลัดผักสดและท้องเสียกลับเป็นซ้ำ", "salad", "7 วัน", "ถ่ายเป็นน้ำ ท้องอืด อ่อนเพลีย อาการกลับเป็นซ้ำ", "ผู้ร่วมงานเลี้ยงหลายคนมีอาการต่อเนื่องเป็นเวลาหลายวัน", "ผู้ป่วยส่วนใหญ่รับประทานผักสดชุดเดียวกัน", "ลักษณะอาการยืดเยื้อและกลับเป็นซ้ำทำให้ควรพิจารณาปรสิตด้วย", ["Staphylococcus aureus", "B. cereus (emetic)", "Cyclospora cayetanensis", "Clostridium botulinum"], 2, ["การสร้าง cereulide", "การติดเชื้อเซลล์เยื่อบุลำไส้จากโปรโตซัว", "การยับยั้ง acetylcholine", "การแพร่กระจายไปยังตับเป็นหลัก"], 1, "ผักสดและอาการถ่ายเหลวที่กลับเป็นซ้ำสัมพันธ์กับ cyclosporiasis; C. cayetanensis ก่อการติดเชื้อในเยื่อบุลำไส้", "Giardia และสาเหตุอื่นของท้องเสียยืดเยื้อยังเป็นสมมติฐานทางเลือก", "ผลจำลอง: ตรวจพบ C. cayetanensis ในอุจจาระของผู้ป่วยหลายราย", "ควบคุมคุณภาพน้ำและสุขาภิบาลตลอดห่วงโซ่ผักสด"], ["12", "หลักฐานยังไม่เพียงพอ", "gravy", "18 ชั่วโมง", "ถ่ายเป็นน้ำ ปวดเกร็งท้อง", "กลุ่มผู้ป่วยรับประทานหลายเมนูร่วมกัน", "ยังไม่พบอาหารชนิดเดียวที่สัมพันธ์กับอาการชัดเจน", "ยังไม่มีผลตรวจจากผู้ป่วยหรืออาหาร", ["ยืนยัน C. perfringens", "ยืนยัน ETEC", "ยืนยัน B. cereus (diarrheal)", "ยังแยกสาเหตุไม่ได้"], 3, ["ระยะฟักตัวอย่างเดียวเพียงพอ", "อาการและระยะฟักตัวซ้อนทับกัน ต้องมีหลักฐานเพิ่ม", "เชื้อทุกชนิดสร้างสารพิษไว้ในอาหาร", "อาหารที่มีกลิ่นปกติไม่มีเชื้อก่อโรค"], 1, "หลายเชื้อมีระยะฟักตัวและอาการซ้อนทับกัน ไม่ควรบังคับเลือกเชื้อใดเพียงชนิดเดียว", "C. perfringens, B. cereus แบบ diarrheal, ETEC และสาเหตุอื่นควรอยู่ใน differential ตามบริบท", "ผลจำลอง: ยังไม่มีข้อมูลยืนยัน จึงคงสถานะ unresolved และวางแผนเก็บหลักฐานเพิ่มเติม", "รวบรวมประวัติอาหาร เปรียบเทียบอัตราป่วย และใช้ผลตรวจที่เหมาะสมประกอบการสอบสวน"]];
 
 function illustration(kind){const defs=`<defs><radialGradient id="plate"><stop stop-color="#ecfaff"/><stop offset=".8" stop-color="#b5d5df"/><stop offset="1" stop-color="#53798a"/></radialGradient><linearGradient id="bun" x2="0" y2="1"><stop stop-color="#ffce7e"/><stop offset="1" stop-color="#b97032"/></linearGradient><linearGradient id="green" x2="1" y2="1"><stop stop-color="#c0e88b"/><stop offset="1" stop-color="#287456"/></linearGradient><linearGradient id="glass" x2="1" y2="0"><stop stop-color="#bbf5ff" stop-opacity=".75"/><stop offset=".5" stop-color="#68c4dd" stop-opacity=".25"/><stop offset="1" stop-color="#d7fbff" stop-opacity=".8"/></linearGradient></defs>`;let content='';let plate=`<ellipse cx="180" cy="171" rx="117" ry="35" fill="#061623" opacity=".65"/><ellipse cx="180" cy="147" rx="122" ry="53" fill="url(#plate)"/><ellipse cx="180" cy="146" rx="97" ry="39" fill="#deeff1" stroke="#88acb7" stroke-width="2"/>`;if(kind==='rice'){content=plate+`<ellipse cx="180" cy="129" rx="79" ry="40" fill="#dcb16b"/>`+Array.from({length:85},(_,i)=>{let a=i*2.399,r=Math.sqrt(i/85);let x=180+Math.cos(a)*75*r,y=123+Math.sin(a)*36*r;return `<ellipse cx="${x}" cy="${y}" rx="5.8" ry="2.7" transform="rotate(${i*37%180} ${x} ${y})" fill="${['#fbe5ae','#fff2c6','#a9c86e','#d98c59'][i%4]}"/>`}).join('')}else if(kind==='cake'){content=plate+`<path d="M100 105 180 64 259 106 180 150Z" fill="#fff1cf"/><path d="M100 105 180 150 180 181 100 136Z" fill="#d69d55"/><path d="M180 150 259 106 259 137 180 181Z" fill="#b5764e"/><path d="M100 118 180 162 259 118" fill="none" stroke="#fff1db" stroke-width="10"/><path d="M100 105 180 150 259 106" fill="none" stroke="#fff6e4" stroke-width="7"/><circle cx="180" cy="92" r="15" fill="#d75563"/><path d="M175 79l10-9" stroke="#477d4c" stroke-width="4"/>`}else if(kind==='burger'){content=plate+`<path d="M92 151 Q180 175 268 151 L261 171 Q180 194 99 171Z" fill="url(#bun)"/><ellipse cx="180" cy="150" rx="86" ry="22" fill="#5a362c"/><path d="M90 141 Q108 153 125 140T160 140T195 140T230 140T270 141" stroke="#69bc65" stroke-width="11" fill="none"/><ellipse cx="180" cy="132" rx="81" ry="16" fill="#d75449"/><path d="M95 126 Q94 66 180 61 Q264 66 265 126 Q180 148 95 126Z" fill="url(#bun)"/>`+Array.from({length:16},(_,i)=>`<ellipse cx="${120+i%6*23}" cy="${85+Math.floor(i/6)*13}" rx="3.8" ry="1.7" fill="#fff1bc"/>`).join('')}else if(kind==='chicken'){content=plate+`<path d="M121 141 Q82 108 123 80 Q172 47 210 84 Q231 105 212 133 L252 149 Q269 139 276 151 Q283 165 268 168 Q264 183 250 174 L205 150 Q156 171 121 141Z" fill="#c88142" stroke="#8f4f2d" stroke-width="2"/><path d="M120 100l54 35 M137 84l62 39 M154 75l57 35" stroke="#6a402e" stroke-width="5" opacity=".7"/>`}else if(kind==='gravy'){content=plate+`<ellipse cx="180" cy="144" rx="79" ry="34" fill="#ad703d"/>`+Array.from({length:7},(_,i)=>`<rect x="${114+i%3*44}" y="${112+Math.floor(i/3)*20}" width="36" height="20" rx="6" fill="#a45e38" stroke="#e7a86e" transform="rotate(${i*27%40-20} ${130+i%3*44} ${122+Math.floor(i/3)*20})"/>`).join('')+`<path d="M117 150 Q145 124 201 147 T243 141" stroke="#e4a665" stroke-width="5" fill="none"/>`}else if(kind==='jar'){content=`<ellipse cx="180" cy="194" rx="77" ry="14" fill="#061623" opacity=".6"/><rect x="120" y="54" width="120" height="134" rx="20" fill="url(#glass)" stroke="#b9f0f3" stroke-width="2"/><rect x="127" y="89" width="106" height="91" rx="14" fill="#b78a54" opacity=".7"/>`+Array.from({length:9},(_,i)=>`<ellipse cx="${145+i%3*32}" cy="${108+Math.floor(i/3)*26}" rx="12" ry="8" fill="#83a86a" transform="rotate(${i*31%90} ${145+i%3*32} ${108+Math.floor(i/3)*26})"/>`).join('')+`<rect x="115" y="45" width="130" height="25" rx="6" fill="#cfb983"/><path d="M137 78V165" stroke="#eefaff" stroke-width="5" opacity=".5"/>`}else if(kind==='water'){content=`<ellipse cx="180" cy="198" rx="68" ry="14" fill="#061623" opacity=".65"/><path d="M116 57 L131 183 Q180 205 229 183 L244 57Z" fill="url(#glass)" stroke="#b9f0ff" stroke-width="2"/><path d="M124 98 L135 178 Q180 196 225 178 L236 98Z" fill="#62bddb" opacity=".65"/><ellipse cx="180" cy="98" rx="56" ry="13" fill="#abebf6" opacity=".65"/><ellipse cx="180" cy="57" rx="64" ry="15" fill="#c6f4ff" opacity=".3" stroke="#e0fbff" stroke-width="2"/><path d="M131 75L143 169" stroke="#e0fbff" stroke-width="4" opacity=".65"/>`}else if(kind==='oyster'){content=plate+Array.from({length:3},(_,i)=>`<g transform="translate(${104+i*76},${i%2?127:118}) rotate(${i*20-20})"><path d="M-39 12 Q-38 -40 3 -45 Q45 -25 39 19 Q0 48 -39 12Z" fill="#6b8792" stroke="#edf3df" stroke-width="4"/><path d="M-30 11Q-30 -23 4 -31Q35 -16 29 14Q0 35 -30 11Z" fill="#e4e6cd"/><ellipse cx="2" cy="1" rx="19" ry="24" fill="#b6afa0"/><ellipse cx="-4" cy="-6" rx="9" ry="14" fill="#f2eadb" opacity=".65"/></g>`).join('')}else{content=plate+Array.from({length:19},(_,i)=>{let a=i*2.4,r=Math.sqrt(i/19);return `<ellipse cx="${180+Math.cos(a)*78*r}" cy="${125+Math.sin(a)*35*r}" rx="31" ry="12" transform="rotate(${i*39%180} ${180+Math.cos(a)*78*r} ${125+Math.sin(a)*35*r})" fill="url(#green)" stroke="#75b47b" stroke-width=".5"/>`}).join('')+Array.from({length:7},(_,i)=>`<circle cx="${129+i%4*32}" cy="${114+Math.floor(i/4)*22}" r="8" fill="#dd6b5d" stroke="#ffbd8d"/>`).join('')}return `<svg viewBox="0 0 360 230" role="img" aria-label="ภาพจำลองอาหารในกรณีศึกษา">${defs}<g opacity=".45" stroke="#6ed0d2" fill="none"><ellipse cx="180" cy="174" rx="147" ry="43"/><ellipse cx="180" cy="174" rx="160" ry="49" stroke-dasharray="5 7"/><path d="M15 45h35M32 28v35M315 62h30M330 47v30"/></g>${content}</svg><span class="tag">EVIDENCE VISUAL / ILLUSTRATION</span>`}
 
-let order=GAME.map((_,i)=>i),gi=0,gameState={},finished=false;
-function gs(){return gameState[order[gi]]??(gameState[order[gi]]={revealed:1,a:null,b:null,done:false})}
-function total(){return Object.entries(gameState).reduce((sum,[key,s])=>sum+(s.done?(s.a===GAME[key][9]?1:0)+(s.b===GAME[key][11]?1:0):0),0)}
-function renderGame(){const c=GAME[order[gi]],s=gs();$('gplay').hidden=finished;$('gdone').hidden=!finished;let completed=Object.values(gameState).filter(x=>x.done).length;$('gbar').style.width=(completed/GAME.length*100)+'%';$('gprogress').textContent=`CASE ${gi+1} / ${GAME.length} · สำเร็จ ${completed} กรณี`;$('gscore').textContent=`คะแนน ${total()} / ${GAME.length*2}`;if(finished){$('gfinal').textContent=`คะแนนรวม ${total()} จาก ${GAME.length*2} คะแนน • ${completed} กรณีศึกษา`;$('greview').innerHTML=order.map(i=>{let x=gameState[i],v=GAME[i];return `<div class="resultrow"><span>${v[1]}<br><small class="muted">สมมติฐาน: ${v[8][v[9]]}</small></span><strong>${(x.a===v[9]?1:0)+(x.b===v[11]?1:0)}/2</strong></div>`}).join('');return}
-$('gvisual').innerHTML=illustration(c[2]);$('gtime').textContent=c[3];$('gsym').textContent=c[4];$('gtitle').textContent=c[1];$('gclues').innerHTML=[['01 / ประวัติเหตุการณ์',c[5]],['02 / หลักฐานระบาดวิทยา',c[6]],['03 / ข้อมูลเพิ่มเติม',c[7]]].slice(0,s.revealed).map(x=>`<div class="clue"><h3>${x[0]}</h3><p>${x[1]}</p></div>`).join('');$('gopen').hidden=s.revealed>=3;$('gopen').textContent=`เปิดหลักฐานถัดไป (${s.revealed}/3)`;$('gquestions').hidden=s.revealed<3;
-function choices(id,values,key,correct){$(id).innerHTML=values.map((v,i)=>`<button class="choice ${s.done?(i===correct?'correct':s[key]===i?'wrong':''):(s[key]===i?'selected':'')}" data-choice="${i}" aria-pressed="${s[key]===i}" ${s.done?'disabled':''}>${String.fromCharCode(65+i)}. ${v}${s.done&&i===correct?' ✓':''}</button>`).join('');$(id).querySelectorAll('button').forEach(b=>b.onclick=()=>{if(!s.done){s[key]=+b.dataset.choice;renderGame()}})}choices('gopts',c[8],'a',c[9]);choices('gmopts',c[10],'b',c[11]);$('gsubmit').hidden=s.done;$('gsubmit').disabled=s.a===null||s.b===null;$('gfeedback').hidden=!s.done;if(s.done){$('gfeedback').innerHTML=`<div class="type">DEBRIEF / ${(s.a===c[9]?1:0)+(s.b===c[11]?1:0)} จาก 2 คะแนน</div><h3>${c[8][c[9]]}</h3><p><strong>เหตุผล:</strong> ${c[12]}</p><p><strong>สมมติฐานทางเลือก / ข้อจำกัด:</strong> ${c[13]}</p><p><strong>หลักฐานยืนยันในเรื่องสมมติ:</strong> ${c[14]}</p><p><strong>การป้องกัน:</strong> ${c[15]}</p>`}$('gprev').disabled=gi===0;$('gnext').disabled=!s.done;$('gnext').textContent=gi===GAME.length-1?'ดูสรุปคะแนน':'กรณีถัดไป'}
-$('gopen').onclick=()=>{gs().revealed=Math.min(3,gs().revealed+1);renderGame()};$('gsubmit').onclick=()=>{let s=gs();if(s.a!==null&&s.b!==null&&s.revealed===3){s.done=true;renderGame();$('gfeedback').scrollIntoView({block:'nearest',behavior:'auto'})}};$('gprev').onclick=()=>{if(gi>0){gi--;renderGame()}};$('gnext').onclick=()=>{if(gs().done){if(gi===GAME.length-1){finished=true}else{gi++}renderGame();$('game').scrollIntoView({block:'start',behavior:'auto'})}};
-function resetGame(){order=GAME.map((_,i)=>i);for(let i=order.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]]}gi=0;gameState={};finished=false;renderGame()};$('greset').onclick=()=>{if(!Object.values(gameState).some(s=>s.done)||confirm('เริ่มภารกิจใหม่และล้างคะแนนเดิมหรือไม่?'))resetGame()};$('gagain').onclick=resetGame;
-function showTab(mode){for(const [section,button,k] of [['explore','et','e'],['quiz','qt','q'],['game','gt','g']]){let active=mode===k;$(section).hidden=!active;$(button).classList.toggle('active',active);$(button).setAttribute('aria-pressed',String(active))}if(mode==='g')renderGame()};$('et').onclick=()=>showTab('e');$('qt').onclick=()=>showTab('q');$('gt').onclick=()=>showTab('g');showTab('e');
-</script></body></html>
+D.push(
+['<i>Listeria monocytogenes</i> (invasive)','แบคทีเรีย',336,1008,'2–6 สัปดาห์ (กรอบ CDC outbreak)',[6],'อาหารพร้อมบริโภคแช่เย็น นมไม่พาสเจอไรซ์','Internalins / LLO / ActA','เสี่ยงในหญิงตั้งครรภ์ ผู้สูงอายุ ภูมิคุ้มกันต่ำ'],
+['<i>Vibrio parahaemolyticus</i>','แบคทีเรีย',4,30,'4–30 ชม. (กรอบ CDC outbreak)',[2,1,6],'หอยและอาหารทะเลดิบ','TDH/TRH และ T3SS ในสายพันธุ์ก่อโรค','ถ่ายเหลว ปวดเกร็งท้อง'],
+['<i>Yersinia enterocolitica</i>','แบคทีเรีย',24,240,'1–10 วัน (มัก 4–6 วัน)',[2,3,6],'เนื้อหมูและอาหารปนเปื้อน','Invasion / Yop effectors','ปวดท้องขวาล่างคล้ายไส้ติ่งอักเสบได้'],
+['<i>Cryptosporidium</i> spp.','ปรสิต',48,672,'2–28 วัน (ค่ากลาง 7 วัน)',[2,7],'น้ำและผักสดปนเปื้อน','Intestinal epithelial dysfunction','ถ่ายเป็นน้ำ อาจยืดเยื้อ'],
+['<i>Vibrio vulnificus</i>','แบคทีเรีย',null,null,'แปรตามรูปแบบโรค; ไม่ใช้ตัวกรองเวลา',[2,6],'หอยดิบ โดยเฉพาะหอยนางรม','Invasive infection / MARTX toxin','ภาวะติดเชื้อในเลือดเสี่ยงสูงในผู้มีโรคตับ'],
+['<i>Helicobacter pylori</i> (potential vehicle)','แบคทีเรีย',null,null,'ไม่กำหนดช่วงฟักตัวสำหรับการติดเชื้อเรื้อรัง',[],'อาหาร/น้ำเป็นพาหะที่เป็นไปได้ ยังไม่ยืนยันว่าเป็นเส้นทางหลัก','Urease / CagA / VacA','ปวดลิ้นปี่หรือไม่มีอาการ; ไม่ใช่ acute foodborne gastroenteritis']);
+GAME.push(
+['13','อาหารพร้อมบริโภคแช่เย็น','salad','3 สัปดาห์','ไข้ ปวดเมื่อยในหญิงตั้งครรภ์','ผู้ป่วยสมมติรับประทานอาหารพร้อมบริโภคแช่เย็นเป็นประจำ','มีผู้ป่วยอีกคนที่บริโภคผลิตภัณฑ์ล็อตเดียวกัน','พบการติดเชื้อแบบ invasive; อาการในหญิงตั้งครรภ์อาจไม่รุนแรง','Listeria monocytogenes|Salmonella Typhi|ETEC|Norovirus'.split('|'),0,['Intracellular survival และการแพร่ระหว่างเซลล์','Preformed emetic toxin','Shiga toxin-mediated HUS','cGMP-mediated secretion'],0,'ความเสี่ยงในหญิงตั้งครรภ์และอาหารแช่เย็นพร้อมบริโภคสอดคล้องกับ invasive listeriosis','อาการไข้ไม่จำเพาะ ต้องใช้ผลตรวจจากตำแหน่งที่เกี่ยวข้อง','ผลสมมติ: แยก L. monocytogenes จากเลือด และข้อมูลจีโนมสอดคล้องกับผลิตภัณฑ์ที่สอบสวน','ควบคุมสุขลักษณะการผลิตและป้องกันการปนเปื้อนหลังแปรรูป'],
+['14','หอยดิบในงานเลี้ยงริมทะเล','oyster','16 ชั่วโมง','ถ่ายเหลว ปวดเกร็งท้อง คลื่นไส้','ผู้ร่วมงานรับประทานอาหารทะเลหลายชนิด','ผู้กินหอยดิบมีอัตราป่วยสูงกว่าผู้ไม่กิน','อาการจำกัดที่ทางเดินอาหาร ไม่มีดีซ่านหรืออ่อนแรง','Hepatitis A virus|Vibrio parahaemolyticus|Listeria monocytogenes|Cyclospora cayetanensis'.split('|'),1,['Systemic dissemination ไปตับ','BoNT ยับยั้ง acetylcholine','Enterotoxicity และการรบกวนเยื่อบุจากปัจจัย TDH/T3SS','Cereulide-mediated emesis'],2,'อาหารทะเลดิบและระยะฟักตัวสั้นสอดคล้องกับ V. parahaemolyticus','Norovirus และเชื้ออื่นจากหอยดิบเป็นสมมติฐานทางเลือก','ผลสมมติ: พบ V. parahaemolyticus สายพันธุ์ก่อโรคในตัวอย่างผู้ป่วยหลายราย','ปรุงอาหารทะเลให้สุกและป้องกันการปนเปื้อนข้าม'],
+['15','อาหารจากสุกรกับอาการคล้ายไส้ติ่งอักเสบ','gravy','5 วัน','ไข้ ท้องเสีย ปวดท้องขวาล่าง','กลุ่มผู้ร่วมงานบริโภคเมนูเนื้อหมู','พบความสัมพันธ์กับเมนูหมูมากกว่าเมนูอื่น','บางรายมีอาการคล้าย appendicitis','ETEC|Staphylococcus aureus|Yersinia enterocolitica|Clostridium botulinum'.split('|'),2,['Preformed enterotoxin','Invasion และการอักเสบที่เนื้อเยื่อน้ำเหลืองบริเวณลำไส้','Inhibition of acetylcholine release','Cereulide'],1,'อาการและช่วงฟักตัวสอดคล้องกับ yersiniosis และแหล่งอาหารจากสุกร','Salmonella และสาเหตุอื่นอาจทำให้ปวดท้องได้','ผลสมมติ: พบ pathogenic Y. enterocolitica ในตัวอย่างผู้ป่วย','ลดการปนเปื้อนจากเนื้อหมูดิบและปรุงอาหารให้สุก'],
+['16','ถ่ายเหลวหลังรับประทานผักสด','salad','7 วัน','ถ่ายเป็นน้ำ อ่อนเพลีย','กลุ่มผู้ร่วมกิจกรรมบริโภคผักสดที่ล้างด้วยน้ำจากแหล่งเดียวกัน','มีข้อมูลชี้ไปที่แหล่งน้ำร่วม','อาการท้องเสียค่อนข้างยืดเยื้อ','B. cereus (emetic)|Clostridium botulinum|Hepatitis A virus|Cryptosporidium spp.'.split('|'),3,['Neuromuscular blockade','Intestinal epithelial infection และการดูดซึมผิดปกติ','Preformed enterotoxin','Hepatic inflammation'],1,'ระยะฟักตัวและถ่ายเหลวเรื้อรังสนับสนุน Cryptosporidium เมื่อประกอบกับหลักฐานเพิ่มเติม','Giardia และ Cyclospora ยังอยู่ใน differential','ผลสมมติ: พบ Cryptosporidium oocysts และผลตรวจจำเพาะในอุจจาระหลายราย','ใช้น้ำสะอาดและควบคุมการปนเปื้อนจากอุจจาระ'],
+['17','ไข่ในมื้ออาหารร่วม','cake','24 ชั่วโมง','ไข้ ถ่ายเหลว ปวดเกร็งท้อง','ผู้ป่วยสมมติร่วมรับประทานอาหารที่มีไข่เป็นส่วนประกอบ','กลุ่มที่รับประทานเมนูไข่มีอัตราป่วยสูงกว่า','อาการไข้และท้องเสียชี้ไปที่การติดเชื้อมากกว่าสารพิษสำเร็จรูป','Non-typhoidal Salmonella|B. cereus (emetic)|Hepatitis A virus|Clostridium botulinum'.split('|'),0,['Intestinal invasion และ inflammation','Cereulide','BoNT','Hepatic inflammation'],0,'ไข่และอาการอักเสบสนับสนุน NTS แต่ไม่สามารถระบุ serovar จากอาการเพียงอย่างเดียว','Campylobacter และเชื้ออื่นอาจทำให้เกิดไข้และท้องเสีย','ผลสมมติ: แยก Salmonella Enteritidis จากผู้ป่วยและหลักฐานจีโนมเชื่อมโยงกับเมนูไข่','ใช้ไข่ที่ผ่านกระบวนการเหมาะสมและลดการปนเปื้อนข้าม']);
+// Simulated interpretive readouts only; no culture or detection protocols.
+const LAB={
+'01':['อาหารที่เหลือ + ข้อมูลผู้ป่วย','rodplus','แท่ง Gram-positive; บางเซลล์มีโครงสร้างคล้ายสปอร์','cream','โคโลนีสีครีมแบบจำลอง ไม่จำเพาะต่อชนิด','Catalase positive ใน isolate จำลอง','พบสัญญาณยีนที่สัมพันธ์กับ emetic toxin (ผลสมมติ)','พบ cereulide ในอาหาร (สมมติ)'],
+'02':['ขนมครีมที่เหลือ + ข้อมูลผู้ป่วย','cocci','Gram-positive cocci เป็นกลุ่ม','gold','โคโลนีสีทอง/ครีม (ลักษณะไม่ยืนยันชนิด)','Catalase positive; coagulase positive ใน isolate จำลอง','พบยีน enterotoxin ใน isolate จำลอง; ไม่ยืนยันว่ามีสารพิษในอาหาร','พบ staphylococcal enterotoxin ในอาหาร (สมมติ)'],
+'03':['อาหารที่เหลือ + ผลตรวจอุจจาระ','rodplus','Gram-positive rods; รูปร่างไม่จำเพาะ','cream','ผลจำลองพบ isolate แท่ง Gram-positive','ผลการจำแนกเบื้องต้นสอดคล้องกับกลุ่ม clostridia','พบ cpe ใน isolate จำลอง','พบ CPE ในอุจจาระของผู้ป่วย (สมมติ)'],
+'04':['อุจจาระและข้อมูลตัวอย่างเนื้อบด','rodminus','Gram-negative rods; ไม่สามารถระบุ pathotype','pink','โคโลนี lactose-fermenting แบบจำลอง; ไม่ยืนยัน STEC','ผล biochemical สนับสนุน E. coli; แยก pathotype ไม่ได้','ตรวจพบ stx2 ใน isolate จำลอง','พบหลักฐาน Shiga toxin; ผลเลือดเข้ากับ HUS (สมมติ)'],
+'05':['อุจจาระ + ประวัติการสัมผัสอาหาร','curved','Gram-negative curved rods บางเซลล์คล้ายปีกนก','cream','โคโลนีสีเทาแบบจำลอง ไม่จำเพาะ','Oxidase positive ใน isolate จำลอง','ผลจำเพาะต่อ C. jejuni (สมมติ)','GBS เป็นภาวะภูมิคุ้มกันหลังติดเชื้อ ไม่ใช่ผลสารพิษในอาหาร'],
+'06':['อุจจาระ + รายงานน้ำที่สอบสวน','curved','Gram-negative curved rods','yellow','โคโลนีสีเหลืองในภาพจำลอง TCBS; ไม่ยืนยันชนิด','Oxidase positive ใน isolate จำลอง','พบ ctxA และผลจำแนก O1 ใน isolate จำลอง','หลักฐาน cholera toxin สนับสนุน secretory diarrhea'],
+'07':['รายงานตัวอย่างอาหารและ serum','rodplus','ภาพอ้างอิงรูปแท่ง/สปอร์ ไม่ใช่ผลยืนยันผู้ป่วย','none','ไม่ได้แสดงผล culture ในกรณีนี้','ไม่มีผล biochemical ที่ใช้ยืนยันโรค','ไม่มีผล molecular เพิ่มเติม','พบ botulinum neurotoxin ในตัวอย่าง (สมมติ)'],
+'08':['ตัวอย่างอุจจาระของผู้ป่วยหลายราย','virus','ภาพโครงสร้างไวรัสจำลอง; Gram stain ไม่ใช้จำแนกไวรัส','none','ไม่ใช้ผลเพาะเลี้ยงแบคทีเรียเพื่อยืนยัน norovirus','ไม่ใช้ biochemical test สำหรับแบคทีเรีย','พบ norovirus RNA ในผู้ป่วยหลายราย (สมมติ)','ไม่พบหลักฐาน preformed bacterial toxin; อาการสัมพันธ์กับ viral gastroenteritis'],
+'09':['serum + ประวัติอาหารและน้ำ','virus','ภาพโครงสร้างไวรัสจำลอง; ไม่ใช่ผล microscopy จริง','none','ไม่ใช้ bacterial culture','ไม่ใช้ biochemical test สำหรับจำแนกแบคทีเรีย; เอนไซม์ตับสูงในเรื่องสมมติ','ไม่มีผล RNA เพิ่มเติม','IgM anti-HAV positive ใน serum (สมมติ)'],
+'10':['เลือด + ประวัติอาหารและน้ำ','rodminus','Gram-negative rods; ไม่แยก serovar','cream','ภาพโคโลนีแบบจำลองของ isolate จากเลือด ไม่จำเพาะ','ผลการจำแนกเบื้องต้นสนับสนุน Salmonella; ต้องจำแนก serovar','ผล serotyping/genomic identification สอดคล้องกับ Typhi (สมมติ)','การติดเชื้อ systemic ไม่ใช่โรคจาก preformed toxin'],
+'11':['อุจจาระ + ประวัติผักสด','oocyst','ภาพ oocyst ทรงกลมประมาณ 8–10 µm แบบจำลอง','none','ไม่ใช้ bacterial culture ยืนยันโปรโตซัว','ไม่ใช้ biochemical test สำหรับแบคทีเรีย','ผลตรวจจำเพาะต่อ Cyclospora (สมมติ)','การติดเชื้อเยื่อบุลำไส้ ไม่ใช่ bacterial enterotoxin'],
+'12':['ประวัติอาหารร่วม; ยังไม่มีตัวอย่างที่เพียงพอ','none','ไม่มีข้อมูล microscopy','none','ยังไม่มีผล culture','ยังไม่มีผล biochemical','ยังไม่มีผล molecular','ไม่สามารถสรุปชนิดเชื้อหรือสารพิษได้'],
+'13':['เลือด + ประวัติอาหารพร้อมบริโภค','rodplus','Gram-positive short rods; ลักษณะไม่จำเพาะ','cream','โคโลนีสีเทา/ครีมแบบจำลอง','Catalase positive ใน isolate จำลอง','ผลจำแนกจำเพาะและความสัมพันธ์ทางจีโนม (สมมติ)','Intracellular infection; ไม่มีผล preformed toxin'],
+'14':['อุจจาระ + ประวัติหอยดิบ','curved','Gram-negative curved rods','green','โคโลนีสีเขียวบนภาพจำลอง TCBS; ไม่จำเพาะ','Oxidase positive ใน isolate จำลอง','ผลจำเพาะ V. parahaemolyticus และ tdh ใน isolate (สมมติ)','กลไก enterotoxicity และ epithelial injury'],
+'15':['อุจจาระ + ประวัติเนื้อหมู','rodminus','Gram-negative short rods; ไม่จำเพาะ','red','ภาพโคโลนี bull’s-eye บน CIN จำลอง; ไม่ยืนยันเชื้อ','Urease positive ใน isolate จำลอง','ผลจำแนก pathogenic Y. enterocolitica (สมมติ)','การอักเสบในลำไส้และ lymphoid tissue'],
+'16':['อุจจาระ + ประวัติแหล่งน้ำ','oocyst','ภาพ oocyst ทรงกลมประมาณ 4–6 µm แบบจำลอง','none','ไม่ใช้ bacterial culture','ไม่ใช้ bacterial biochemical test','ผลตรวจจำเพาะ Cryptosporidium (สมมติ)','การติดเชื้อเยื่อบุลำไส้; ไม่ใช่ preformed toxin'],
+'17':['อุจจาระ + ประวัติเมนูไข่','rodminus','Gram-negative rods; ไม่แยก serovar','cream','ภาพโคโลนีแบบจำลอง ไม่ยืนยัน serovar','ผล biochemical สนับสนุน Salmonella','ผลจำแนก Enteritidis และ genomic linkage (สมมติ)','กลไก intestinal invasion / inflammation']};
+const SOURCES=[['CDC • Outbreak etiology','https://www.cdc.gov/foodborne-outbreaks/php/confirming-cause/'],['CDC • Symptoms','https://www.cdc.gov/food-safety/signs-symptoms/'],['FDA • Bad Bug Book (2012)','https://www.fda.gov/food/foodborne-pathogens/bad-bug-book-second-edition'],['CDC • Investigation steps','https://www.cdc.gov/foodborne-outbreaks/outbreak-basics/investigation-steps.html'],['OpenStax • GI infections','https://openstax.org/books/microbiology/pages/24-3-bacterial-infections-of-the-gastrointestinal-tract'],['CDC • Listeria','https://www.cdc.gov/listeria/signs-symptoms/'],['CDC • Yersiniosis','https://www.cdc.gov/yersinia/hcp/clinical-overview/'],['CDC • Vibriosis','https://www.cdc.gov/vibrio/hcp/clinical-overview/index.html'],['H. pylori and food (2025)','https://doi.org/10.3390/foods14244325']];
+
+</script>
+<script>
+/*
+QRCode for JavaScript — Copyright (c) 2009 Kazuhiko Arase
+http://www.d-project.com/ — licensed under the MIT license.
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+*/
+/* Bundled QRCode vendor; see QR-LICENSE.txt */
+window.LocalQR=(()=>{const mods={'QR8bitByte':function(require,module,exports){
+var QRMode = require('./QRMode');
+
+function QR8bitByte(data) {
+	this.mode = QRMode.MODE_8BIT_BYTE;
+	this.data = data;
+}
+
+QR8bitByte.prototype = {
+
+	getLength : function() {
+		return this.data.length;
+	},
+	
+	write : function(buffer) {
+		for (var i = 0; i < this.data.length; i++) {
+			// not JIS ...
+			buffer.put(this.data.charCodeAt(i), 8);
+		}
+	}
+};
+
+module.exports = QR8bitByte;
+
+},'QRBitBuffer':function(require,module,exports){
+function QRBitBuffer() {
+	this.buffer = [];
+	this.length = 0;
+}
+
+QRBitBuffer.prototype = {
+
+	get : function(index) {
+		var bufIndex = Math.floor(index / 8);
+		return ( (this.buffer[bufIndex] >>> (7 - index % 8) ) & 1) == 1;
+	},
+	
+	put : function(num, length) {
+		for (var i = 0; i < length; i++) {
+			this.putBit( ( (num >>> (length - i - 1) ) & 1) == 1);
+		}
+	},
+	
+	getLengthInBits : function() {
+		return this.length;
+	},
+	
+	putBit : function(bit) {
+	
+		var bufIndex = Math.floor(this.length / 8);
+		if (this.buffer.length <= bufIndex) {
+			this.buffer.push(0);
+		}
+	
+		if (bit) {
+			this.buffer[bufIndex] |= (0x80 >>> (this.length % 8) );
+		}
+	
+		this.length++;
+	}
+};
+
+module.exports = QRBitBuffer;
+
+},'QRErrorCorrectLevel':function(require,module,exports){
+module.exports = {
+	L : 1,
+	M : 0,
+	Q : 3,
+	H : 2
+};
+
+
+},'QRMaskPattern':function(require,module,exports){
+module.exports = {
+	PATTERN000 : 0,
+	PATTERN001 : 1,
+	PATTERN010 : 2,
+	PATTERN011 : 3,
+	PATTERN100 : 4,
+	PATTERN101 : 5,
+	PATTERN110 : 6,
+	PATTERN111 : 7
+};
+
+},'QRMath':function(require,module,exports){
+var QRMath = {
+
+	glog : function(n) {
+	
+		if (n < 1) {
+			throw new Error("glog(" + n + ")");
+		}
+		
+		return QRMath.LOG_TABLE[n];
+	},
+	
+	gexp : function(n) {
+	
+		while (n < 0) {
+			n += 255;
+		}
+	
+		while (n >= 256) {
+			n -= 255;
+		}
+	
+		return QRMath.EXP_TABLE[n];
+	},
+	
+	EXP_TABLE : new Array(256),
+	
+	LOG_TABLE : new Array(256)
+
+};
+	
+for (var i = 0; i < 8; i++) {
+	QRMath.EXP_TABLE[i] = 1 << i;
+}
+for (var i = 8; i < 256; i++) {
+	QRMath.EXP_TABLE[i] = QRMath.EXP_TABLE[i - 4]
+		^ QRMath.EXP_TABLE[i - 5]
+		^ QRMath.EXP_TABLE[i - 6]
+		^ QRMath.EXP_TABLE[i - 8];
+}
+for (var i = 0; i < 255; i++) {
+	QRMath.LOG_TABLE[QRMath.EXP_TABLE[i] ] = i;
+}
+
+module.exports = QRMath;
+
+},'QRMode':function(require,module,exports){
+module.exports = {
+    MODE_NUMBER :       1 << 0,
+    MODE_ALPHA_NUM :    1 << 1,
+    MODE_8BIT_BYTE :    1 << 2,
+    MODE_KANJI :        1 << 3
+};
+
+},'QRPolynomial':function(require,module,exports){
+var QRMath = require('./QRMath');
+
+function QRPolynomial(num, shift) {
+	if (num.length === undefined) {
+		throw new Error(num.length + "/" + shift);
+	}
+
+	var offset = 0;
+
+	while (offset < num.length && num[offset] === 0) {
+		offset++;
+	}
+
+	this.num = new Array(num.length - offset + shift);
+	for (var i = 0; i < num.length - offset; i++) {
+		this.num[i] = num[i + offset];
+	}
+}
+
+QRPolynomial.prototype = {
+
+	get : function(index) {
+		return this.num[index];
+	},
+	
+	getLength : function() {
+		return this.num.length;
+	},
+	
+	multiply : function(e) {
+	
+		var num = new Array(this.getLength() + e.getLength() - 1);
+	
+		for (var i = 0; i < this.getLength(); i++) {
+			for (var j = 0; j < e.getLength(); j++) {
+				num[i + j] ^= QRMath.gexp(QRMath.glog(this.get(i) ) + QRMath.glog(e.get(j) ) );
+			}
+		}
+	
+		return new QRPolynomial(num, 0);
+	},
+	
+	mod : function(e) {
+	
+		if (this.getLength() - e.getLength() < 0) {
+			return this;
+		}
+	
+		var ratio = QRMath.glog(this.get(0) ) - QRMath.glog(e.get(0) );
+	
+		var num = new Array(this.getLength() );
+		
+		for (var i = 0; i < this.getLength(); i++) {
+			num[i] = this.get(i);
+		}
+		
+		for (var x = 0; x < e.getLength(); x++) {
+			num[x] ^= QRMath.gexp(QRMath.glog(e.get(x) ) + ratio);
+		}
+	
+		// recursive call
+		return new QRPolynomial(num, 0).mod(e);
+	}
+};
+
+module.exports = QRPolynomial;
+
+},'QRRSBlock':function(require,module,exports){
+var QRErrorCorrectLevel = require('./QRErrorCorrectLevel');
+
+function QRRSBlock(totalCount, dataCount) {
+	this.totalCount = totalCount;
+	this.dataCount  = dataCount;
+}
+
+QRRSBlock.RS_BLOCK_TABLE = [
+
+	// L
+	// M
+	// Q
+	// H
+
+	// 1
+	[1, 26, 19],
+	[1, 26, 16],
+	[1, 26, 13],
+	[1, 26, 9],
+	
+	// 2
+	[1, 44, 34],
+	[1, 44, 28],
+	[1, 44, 22],
+	[1, 44, 16],
+
+	// 3
+	[1, 70, 55],
+	[1, 70, 44],
+	[2, 35, 17],
+	[2, 35, 13],
+
+	// 4		
+	[1, 100, 80],
+	[2, 50, 32],
+	[2, 50, 24],
+	[4, 25, 9],
+	
+	// 5
+	[1, 134, 108],
+	[2, 67, 43],
+	[2, 33, 15, 2, 34, 16],
+	[2, 33, 11, 2, 34, 12],
+	
+	// 6
+	[2, 86, 68],
+	[4, 43, 27],
+	[4, 43, 19],
+	[4, 43, 15],
+	
+	// 7		
+	[2, 98, 78],
+	[4, 49, 31],
+	[2, 32, 14, 4, 33, 15],
+	[4, 39, 13, 1, 40, 14],
+	
+	// 8
+	[2, 121, 97],
+	[2, 60, 38, 2, 61, 39],
+	[4, 40, 18, 2, 41, 19],
+	[4, 40, 14, 2, 41, 15],
+	
+	// 9
+	[2, 146, 116],
+	[3, 58, 36, 2, 59, 37],
+	[4, 36, 16, 4, 37, 17],
+	[4, 36, 12, 4, 37, 13],
+	
+	// 10		
+	[2, 86, 68, 2, 87, 69],
+	[4, 69, 43, 1, 70, 44],
+	[6, 43, 19, 2, 44, 20],
+	[6, 43, 15, 2, 44, 16],
+
+	// 11
+	[4, 101, 81],
+	[1, 80, 50, 4, 81, 51],
+	[4, 50, 22, 4, 51, 23],
+	[3, 36, 12, 8, 37, 13],
+
+	// 12
+	[2, 116, 92, 2, 117, 93],
+	[6, 58, 36, 2, 59, 37],
+	[4, 46, 20, 6, 47, 21],
+	[7, 42, 14, 4, 43, 15],
+
+	// 13
+	[4, 133, 107],
+	[8, 59, 37, 1, 60, 38],
+	[8, 44, 20, 4, 45, 21],
+	[12, 33, 11, 4, 34, 12],
+
+	// 14
+	[3, 145, 115, 1, 146, 116],
+	[4, 64, 40, 5, 65, 41],
+	[11, 36, 16, 5, 37, 17],
+	[11, 36, 12, 5, 37, 13],
+
+	// 15
+	[5, 109, 87, 1, 110, 88],
+	[5, 65, 41, 5, 66, 42],
+	[5, 54, 24, 7, 55, 25],
+	[11, 36, 12],
+
+	// 16
+	[5, 122, 98, 1, 123, 99],
+	[7, 73, 45, 3, 74, 46],
+	[15, 43, 19, 2, 44, 20],
+	[3, 45, 15, 13, 46, 16],
+
+	// 17
+	[1, 135, 107, 5, 136, 108],
+	[10, 74, 46, 1, 75, 47],
+	[1, 50, 22, 15, 51, 23],
+	[2, 42, 14, 17, 43, 15],
+
+	// 18
+	[5, 150, 120, 1, 151, 121],
+	[9, 69, 43, 4, 70, 44],
+	[17, 50, 22, 1, 51, 23],
+	[2, 42, 14, 19, 43, 15],
+
+	// 19
+	[3, 141, 113, 4, 142, 114],
+	[3, 70, 44, 11, 71, 45],
+	[17, 47, 21, 4, 48, 22],
+	[9, 39, 13, 16, 40, 14],
+
+	// 20
+	[3, 135, 107, 5, 136, 108],
+	[3, 67, 41, 13, 68, 42],
+	[15, 54, 24, 5, 55, 25],
+	[15, 43, 15, 10, 44, 16],
+
+	// 21
+	[4, 144, 116, 4, 145, 117],
+	[17, 68, 42],
+	[17, 50, 22, 6, 51, 23],
+	[19, 46, 16, 6, 47, 17],
+
+	// 22
+	[2, 139, 111, 7, 140, 112],
+	[17, 74, 46],
+	[7, 54, 24, 16, 55, 25],
+	[34, 37, 13],
+
+	// 23
+	[4, 151, 121, 5, 152, 122],
+	[4, 75, 47, 14, 76, 48],
+	[11, 54, 24, 14, 55, 25],
+	[16, 45, 15, 14, 46, 16],
+
+	// 24
+	[6, 147, 117, 4, 148, 118],
+	[6, 73, 45, 14, 74, 46],
+	[11, 54, 24, 16, 55, 25],
+	[30, 46, 16, 2, 47, 17],
+
+	// 25
+	[8, 132, 106, 4, 133, 107],
+	[8, 75, 47, 13, 76, 48],
+	[7, 54, 24, 22, 55, 25],
+	[22, 45, 15, 13, 46, 16],
+
+	// 26
+	[10, 142, 114, 2, 143, 115],
+	[19, 74, 46, 4, 75, 47],
+	[28, 50, 22, 6, 51, 23],
+	[33, 46, 16, 4, 47, 17],
+
+	// 27
+	[8, 152, 122, 4, 153, 123],
+	[22, 73, 45, 3, 74, 46],
+	[8, 53, 23, 26, 54, 24],
+	[12, 45, 15, 28, 46, 16],
+
+	// 28
+	[3, 147, 117, 10, 148, 118],
+	[3, 73, 45, 23, 74, 46],
+	[4, 54, 24, 31, 55, 25],
+	[11, 45, 15, 31, 46, 16],
+
+	// 29
+	[7, 146, 116, 7, 147, 117],
+	[21, 73, 45, 7, 74, 46],
+	[1, 53, 23, 37, 54, 24],
+	[19, 45, 15, 26, 46, 16],
+
+	// 30
+	[5, 145, 115, 10, 146, 116],
+	[19, 75, 47, 10, 76, 48],
+	[15, 54, 24, 25, 55, 25],
+	[23, 45, 15, 25, 46, 16],
+
+	// 31
+	[13, 145, 115, 3, 146, 116],
+	[2, 74, 46, 29, 75, 47],
+	[42, 54, 24, 1, 55, 25],
+	[23, 45, 15, 28, 46, 16],
+
+	// 32
+	[17, 145, 115],
+	[10, 74, 46, 23, 75, 47],
+	[10, 54, 24, 35, 55, 25],
+	[19, 45, 15, 35, 46, 16],
+
+	// 33
+	[17, 145, 115, 1, 146, 116],
+	[14, 74, 46, 21, 75, 47],
+	[29, 54, 24, 19, 55, 25],
+	[11, 45, 15, 46, 46, 16],
+
+	// 34
+	[13, 145, 115, 6, 146, 116],
+	[14, 74, 46, 23, 75, 47],
+	[44, 54, 24, 7, 55, 25],
+	[59, 46, 16, 1, 47, 17],
+
+	// 35
+	[12, 151, 121, 7, 152, 122],
+	[12, 75, 47, 26, 76, 48],
+	[39, 54, 24, 14, 55, 25],
+	[22, 45, 15, 41, 46, 16],
+
+	// 36
+	[6, 151, 121, 14, 152, 122],
+	[6, 75, 47, 34, 76, 48],
+	[46, 54, 24, 10, 55, 25],
+	[2, 45, 15, 64, 46, 16],
+
+	// 37
+	[17, 152, 122, 4, 153, 123],
+	[29, 74, 46, 14, 75, 47],
+	[49, 54, 24, 10, 55, 25],
+	[24, 45, 15, 46, 46, 16],
+
+	// 38
+	[4, 152, 122, 18, 153, 123],
+	[13, 74, 46, 32, 75, 47],
+	[48, 54, 24, 14, 55, 25],
+	[42, 45, 15, 32, 46, 16],
+
+	// 39
+	[20, 147, 117, 4, 148, 118],
+	[40, 75, 47, 7, 76, 48],
+	[43, 54, 24, 22, 55, 25],
+	[10, 45, 15, 67, 46, 16],
+
+	// 40
+	[19, 148, 118, 6, 149, 119],
+	[18, 75, 47, 31, 76, 48],
+	[34, 54, 24, 34, 55, 25],
+	[20, 45, 15, 61, 46, 16]
+];
+
+QRRSBlock.getRSBlocks = function(typeNumber, errorCorrectLevel) {
+	
+	var rsBlock = QRRSBlock.getRsBlockTable(typeNumber, errorCorrectLevel);
+	
+	if (rsBlock === undefined) {
+		throw new Error("bad rs block @ typeNumber:" + typeNumber + "/errorCorrectLevel:" + errorCorrectLevel);
+	}
+
+	var length = rsBlock.length / 3;
+	
+	var list = [];
+	
+	for (var i = 0; i < length; i++) {
+
+		var count = rsBlock[i * 3 + 0];
+		var totalCount = rsBlock[i * 3 + 1];
+		var dataCount  = rsBlock[i * 3 + 2];
+
+		for (var j = 0; j < count; j++) {
+			list.push(new QRRSBlock(totalCount, dataCount) );	
+		}
+	}
+	
+	return list;
+};
+
+QRRSBlock.getRsBlockTable = function(typeNumber, errorCorrectLevel) {
+
+	switch(errorCorrectLevel) {
+	case QRErrorCorrectLevel.L :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 0];
+	case QRErrorCorrectLevel.M :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 1];
+	case QRErrorCorrectLevel.Q :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 2];
+	case QRErrorCorrectLevel.H :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 3];
+	default :
+		return undefined;
+	}
+};
+
+module.exports = QRRSBlock;
+
+},'QRUtil':function(require,module,exports){
+var QRMode = require('./QRMode');
+var QRPolynomial = require('./QRPolynomial');
+var QRMath = require('./QRMath');
+var QRMaskPattern = require('./QRMaskPattern');
+
+var QRUtil = {
+
+    PATTERN_POSITION_TABLE : [
+        [],
+        [6, 18],
+        [6, 22],
+        [6, 26],
+        [6, 30],
+        [6, 34],
+        [6, 22, 38],
+        [6, 24, 42],
+        [6, 26, 46],
+        [6, 28, 50],
+        [6, 30, 54],        
+        [6, 32, 58],
+        [6, 34, 62],
+        [6, 26, 46, 66],
+        [6, 26, 48, 70],
+        [6, 26, 50, 74],
+        [6, 30, 54, 78],
+        [6, 30, 56, 82],
+        [6, 30, 58, 86],
+        [6, 34, 62, 90],
+        [6, 28, 50, 72, 94],
+        [6, 26, 50, 74, 98],
+        [6, 30, 54, 78, 102],
+        [6, 28, 54, 80, 106],
+        [6, 32, 58, 84, 110],
+        [6, 30, 58, 86, 114],
+        [6, 34, 62, 90, 118],
+        [6, 26, 50, 74, 98, 122],
+        [6, 30, 54, 78, 102, 126],
+        [6, 26, 52, 78, 104, 130],
+        [6, 30, 56, 82, 108, 134],
+        [6, 34, 60, 86, 112, 138],
+        [6, 30, 58, 86, 114, 142],
+        [6, 34, 62, 90, 118, 146],
+        [6, 30, 54, 78, 102, 126, 150],
+        [6, 24, 50, 76, 102, 128, 154],
+        [6, 28, 54, 80, 106, 132, 158],
+        [6, 32, 58, 84, 110, 136, 162],
+        [6, 26, 54, 82, 110, 138, 166],
+        [6, 30, 58, 86, 114, 142, 170]
+    ],
+
+    G15 : (1 << 10) | (1 << 8) | (1 << 5) | (1 << 4) | (1 << 2) | (1 << 1) | (1 << 0),
+    G18 : (1 << 12) | (1 << 11) | (1 << 10) | (1 << 9) | (1 << 8) | (1 << 5) | (1 << 2) | (1 << 0),
+    G15_MASK : (1 << 14) | (1 << 12) | (1 << 10)    | (1 << 4) | (1 << 1),
+
+    getBCHTypeInfo : function(data) {
+        var d = data << 10;
+        while (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G15) >= 0) {
+            d ^= (QRUtil.G15 << (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G15) ) );    
+        }
+        return ( (data << 10) | d) ^ QRUtil.G15_MASK;
+    },
+
+    getBCHTypeNumber : function(data) {
+        var d = data << 12;
+        while (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G18) >= 0) {
+            d ^= (QRUtil.G18 << (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G18) ) );    
+        }
+        return (data << 12) | d;
+    },
+
+    getBCHDigit : function(data) {
+
+        var digit = 0;
+
+        while (data !== 0) {
+            digit++;
+            data >>>= 1;
+        }
+
+        return digit;
+    },
+
+    getPatternPosition : function(typeNumber) {
+        return QRUtil.PATTERN_POSITION_TABLE[typeNumber - 1];
+    },
+
+    getMask : function(maskPattern, i, j) {
+        
+        switch (maskPattern) {
+            
+        case QRMaskPattern.PATTERN000 : return (i + j) % 2 === 0;
+        case QRMaskPattern.PATTERN001 : return i % 2 === 0;
+        case QRMaskPattern.PATTERN010 : return j % 3 === 0;
+        case QRMaskPattern.PATTERN011 : return (i + j) % 3 === 0;
+        case QRMaskPattern.PATTERN100 : return (Math.floor(i / 2) + Math.floor(j / 3) ) % 2 === 0;
+        case QRMaskPattern.PATTERN101 : return (i * j) % 2 + (i * j) % 3 === 0;
+        case QRMaskPattern.PATTERN110 : return ( (i * j) % 2 + (i * j) % 3) % 2 === 0;
+        case QRMaskPattern.PATTERN111 : return ( (i * j) % 3 + (i + j) % 2) % 2 === 0;
+
+        default :
+            throw new Error("bad maskPattern:" + maskPattern);
+        }
+    },
+
+    getErrorCorrectPolynomial : function(errorCorrectLength) {
+
+        var a = new QRPolynomial([1], 0);
+
+        for (var i = 0; i < errorCorrectLength; i++) {
+            a = a.multiply(new QRPolynomial([1, QRMath.gexp(i)], 0) );
+        }
+
+        return a;
+    },
+
+    getLengthInBits : function(mode, type) {
+
+        if (1 <= type && type < 10) {
+
+            // 1 - 9
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 10;
+            case QRMode.MODE_ALPHA_NUM  : return 9;
+            case QRMode.MODE_8BIT_BYTE  : return 8;
+            case QRMode.MODE_KANJI      : return 8;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else if (type < 27) {
+
+            // 10 - 26
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 12;
+            case QRMode.MODE_ALPHA_NUM  : return 11;
+            case QRMode.MODE_8BIT_BYTE  : return 16;
+            case QRMode.MODE_KANJI      : return 10;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else if (type < 41) {
+
+            // 27 - 40
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 14;
+            case QRMode.MODE_ALPHA_NUM  : return 13;
+            case QRMode.MODE_8BIT_BYTE  : return 16;
+            case QRMode.MODE_KANJI      : return 12;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else {
+            throw new Error("type:" + type);
+        }
+    },
+
+    getLostPoint : function(qrCode) {
+        
+        var moduleCount = qrCode.getModuleCount();
+        var lostPoint = 0;
+        var row = 0; 
+        var col = 0;
+
+        
+        // LEVEL1
+        
+        for (row = 0; row < moduleCount; row++) {
+
+            for (col = 0; col < moduleCount; col++) {
+
+                var sameCount = 0;
+                var dark = qrCode.isDark(row, col);
+
+                for (var r = -1; r <= 1; r++) {
+
+                    if (row + r < 0 || moduleCount <= row + r) {
+                        continue;
+                    }
+
+                    for (var c = -1; c <= 1; c++) {
+
+                        if (col + c < 0 || moduleCount <= col + c) {
+                            continue;
+                        }
+
+                        if (r === 0 && c === 0) {
+                            continue;
+                        }
+
+                        if (dark === qrCode.isDark(row + r, col + c) ) {
+                            sameCount++;
+                        }
+                    }
+                }
+
+                if (sameCount > 5) {
+                    lostPoint += (3 + sameCount - 5);
+                }
+            }
+        }
+
+        // LEVEL2
+
+        for (row = 0; row < moduleCount - 1; row++) {
+            for (col = 0; col < moduleCount - 1; col++) {
+                var count = 0;
+                if (qrCode.isDark(row,     col    ) ) count++;
+                if (qrCode.isDark(row + 1, col    ) ) count++;
+                if (qrCode.isDark(row,     col + 1) ) count++;
+                if (qrCode.isDark(row + 1, col + 1) ) count++;
+                if (count === 0 || count === 4) {
+                    lostPoint += 3;
+                }
+            }
+        }
+
+        // LEVEL3
+
+        for (row = 0; row < moduleCount; row++) {
+            for (col = 0; col < moduleCount - 6; col++) {
+                if (qrCode.isDark(row, col) && 
+                        !qrCode.isDark(row, col + 1) && 
+                         qrCode.isDark(row, col + 2) && 
+                         qrCode.isDark(row, col + 3) && 
+                         qrCode.isDark(row, col + 4) && 
+                        !qrCode.isDark(row, col + 5) && 
+                         qrCode.isDark(row, col + 6) ) {
+                    lostPoint += 40;
+                }
+            }
+        }
+
+        for (col = 0; col < moduleCount; col++) {
+            for (row = 0; row < moduleCount - 6; row++) {
+                if (qrCode.isDark(row, col) &&
+                        !qrCode.isDark(row + 1, col) &&
+                         qrCode.isDark(row + 2, col) &&
+                         qrCode.isDark(row + 3, col) &&
+                         qrCode.isDark(row + 4, col) &&
+                        !qrCode.isDark(row + 5, col) &&
+                         qrCode.isDark(row + 6, col) ) {
+                    lostPoint += 40;
+                }
+            }
+        }
+
+        // LEVEL4
+        
+        var darkCount = 0;
+
+        for (col = 0; col < moduleCount; col++) {
+            for (row = 0; row < moduleCount; row++) {
+                if (qrCode.isDark(row, col) ) {
+                    darkCount++;
+                }
+            }
+        }
+        
+        var ratio = Math.abs(100 * darkCount / moduleCount / moduleCount - 50) / 5;
+        lostPoint += ratio * 10;
+
+        return lostPoint;       
+    }
+
+};
+
+module.exports = QRUtil;
+
+},'index':function(require,module,exports){
+//---------------------------------------------------------------------
+// QRCode for JavaScript
+//
+// Copyright (c) 2009 Kazuhiko Arase
+//
+// URL: http://www.d-project.com/
+//
+// Licensed under the MIT license:
+//   http://www.opensource.org/licenses/mit-license.php
+//
+// The word "QR Code" is registered trademark of 
+// DENSO WAVE INCORPORATED
+//   http://www.denso-wave.com/qrcode/faqpatent-e.html
+//
+//---------------------------------------------------------------------
+// Modified to work in node for this project (and some refactoring)
+//---------------------------------------------------------------------
+
+var QR8bitByte = require('./QR8bitByte');
+var QRUtil = require('./QRUtil');
+var QRPolynomial = require('./QRPolynomial');
+var QRRSBlock = require('./QRRSBlock');
+var QRBitBuffer = require('./QRBitBuffer');
+
+function QRCode(typeNumber, errorCorrectLevel) {
+	this.typeNumber = typeNumber;
+	this.errorCorrectLevel = errorCorrectLevel;
+	this.modules = null;
+	this.moduleCount = 0;
+	this.dataCache = null;
+	this.dataList = [];
+}
+
+QRCode.prototype = {
+	
+	addData : function(data) {
+		var newData = new QR8bitByte(data);
+		this.dataList.push(newData);
+		this.dataCache = null;
+	},
+	
+	isDark : function(row, col) {
+		if (row < 0 || this.moduleCount <= row || col < 0 || this.moduleCount <= col) {
+			throw new Error(row + "," + col);
+		}
+		return this.modules[row][col];
+	},
+
+	getModuleCount : function() {
+		return this.moduleCount;
+	},
+	
+	make : function() {
+		// Calculate automatically typeNumber if provided is < 1
+		if (this.typeNumber < 1 ){
+			var typeNumber = 1;
+			for (typeNumber = 1; typeNumber < 40; typeNumber++) {
+				var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, this.errorCorrectLevel);
+
+				var buffer = new QRBitBuffer();
+				var totalDataCount = 0;
+				for (var i = 0; i < rsBlocks.length; i++) {
+					totalDataCount += rsBlocks[i].dataCount;
+				}
+
+				for (var x = 0; x < this.dataList.length; x++) {
+					var data = this.dataList[x];
+					buffer.put(data.mode, 4);
+					buffer.put(data.getLength(), QRUtil.getLengthInBits(data.mode, typeNumber) );
+					data.write(buffer);
+				}
+				if (buffer.getLengthInBits() <= totalDataCount * 8)
+					break;
+			}
+			this.typeNumber = typeNumber;
+		}
+		this.makeImpl(false, this.getBestMaskPattern() );
+	},
+	
+	makeImpl : function(test, maskPattern) {
+		
+		this.moduleCount = this.typeNumber * 4 + 17;
+		this.modules = new Array(this.moduleCount);
+		
+		for (var row = 0; row < this.moduleCount; row++) {
+			
+			this.modules[row] = new Array(this.moduleCount);
+			
+			for (var col = 0; col < this.moduleCount; col++) {
+				this.modules[row][col] = null;//(col + row) % 3;
+			}
+		}
+	
+		this.setupPositionProbePattern(0, 0);
+		this.setupPositionProbePattern(this.moduleCount - 7, 0);
+		this.setupPositionProbePattern(0, this.moduleCount - 7);
+		this.setupPositionAdjustPattern();
+		this.setupTimingPattern();
+		this.setupTypeInfo(test, maskPattern);
+		
+		if (this.typeNumber >= 7) {
+			this.setupTypeNumber(test);
+		}
+	
+		if (this.dataCache === null) {
+			this.dataCache = QRCode.createData(this.typeNumber, this.errorCorrectLevel, this.dataList);
+		}
+	
+		this.mapData(this.dataCache, maskPattern);
+	},
+
+	setupPositionProbePattern : function(row, col)  {
+		
+		for (var r = -1; r <= 7; r++) {
+			
+			if (row + r <= -1 || this.moduleCount <= row + r) continue;
+			
+			for (var c = -1; c <= 7; c++) {
+				
+				if (col + c <= -1 || this.moduleCount <= col + c) continue;
+				
+				if ( (0 <= r && r <= 6 && (c === 0 || c === 6) ) || 
+                     (0 <= c && c <= 6 && (r === 0 || r === 6) ) || 
+                     (2 <= r && r <= 4 && 2 <= c && c <= 4) ) {
+					this.modules[row + r][col + c] = true;
+				} else {
+					this.modules[row + r][col + c] = false;
+				}
+			}		
+		}		
+	},
+	
+	getBestMaskPattern : function() {
+	
+		var minLostPoint = 0;
+		var pattern = 0;
+	
+		for (var i = 0; i < 8; i++) {
+			
+			this.makeImpl(true, i);
+	
+			var lostPoint = QRUtil.getLostPoint(this);
+	
+			if (i === 0 || minLostPoint >  lostPoint) {
+				minLostPoint = lostPoint;
+				pattern = i;
+			}
+		}
+	
+		return pattern;
+	},
+	
+	createMovieClip : function(target_mc, instance_name, depth) {
+	
+		var qr_mc = target_mc.createEmptyMovieClip(instance_name, depth);
+		var cs = 1;
+	
+		this.make();
+
+		for (var row = 0; row < this.modules.length; row++) {
+			
+			var y = row * cs;
+			
+			for (var col = 0; col < this.modules[row].length; col++) {
+	
+				var x = col * cs;
+				var dark = this.modules[row][col];
+			
+				if (dark) {
+					qr_mc.beginFill(0, 100);
+					qr_mc.moveTo(x, y);
+					qr_mc.lineTo(x + cs, y);
+					qr_mc.lineTo(x + cs, y + cs);
+					qr_mc.lineTo(x, y + cs);
+					qr_mc.endFill();
+				}
+			}
+		}
+		
+		return qr_mc;
+	},
+
+	setupTimingPattern : function() {
+		
+		for (var r = 8; r < this.moduleCount - 8; r++) {
+			if (this.modules[r][6] !== null) {
+				continue;
+			}
+			this.modules[r][6] = (r % 2 === 0);
+		}
+	
+		for (var c = 8; c < this.moduleCount - 8; c++) {
+			if (this.modules[6][c] !== null) {
+				continue;
+			}
+			this.modules[6][c] = (c % 2 === 0);
+		}
+	},
+	
+	setupPositionAdjustPattern : function() {
+	
+		var pos = QRUtil.getPatternPosition(this.typeNumber);
+		
+		for (var i = 0; i < pos.length; i++) {
+		
+			for (var j = 0; j < pos.length; j++) {
+			
+				var row = pos[i];
+				var col = pos[j];
+				
+				if (this.modules[row][col] !== null) {
+					continue;
+				}
+				
+				for (var r = -2; r <= 2; r++) {
+				
+					for (var c = -2; c <= 2; c++) {
+					
+						if (Math.abs(r) === 2 || 
+                            Math.abs(c) === 2 ||
+                            (r === 0 && c === 0) ) {
+							this.modules[row + r][col + c] = true;
+						} else {
+							this.modules[row + r][col + c] = false;
+						}
+					}
+				}
+			}
+		}
+	},
+	
+	setupTypeNumber : function(test) {
+	
+		var bits = QRUtil.getBCHTypeNumber(this.typeNumber);
+        var mod;
+	
+		for (var i = 0; i < 18; i++) {
+			mod = (!test && ( (bits >> i) & 1) === 1);
+			this.modules[Math.floor(i / 3)][i % 3 + this.moduleCount - 8 - 3] = mod;
+		}
+	
+		for (var x = 0; x < 18; x++) {
+			mod = (!test && ( (bits >> x) & 1) === 1);
+			this.modules[x % 3 + this.moduleCount - 8 - 3][Math.floor(x / 3)] = mod;
+		}
+	},
+	
+	setupTypeInfo : function(test, maskPattern) {
+	
+		var data = (this.errorCorrectLevel << 3) | maskPattern;
+		var bits = QRUtil.getBCHTypeInfo(data);
+        var mod;
+	
+		// vertical		
+		for (var v = 0; v < 15; v++) {
+	
+			mod = (!test && ( (bits >> v) & 1) === 1);
+	
+			if (v < 6) {
+				this.modules[v][8] = mod;
+			} else if (v < 8) {
+				this.modules[v + 1][8] = mod;
+			} else {
+				this.modules[this.moduleCount - 15 + v][8] = mod;
+			}
+		}
+	
+		// horizontal
+		for (var h = 0; h < 15; h++) {
+	
+			mod = (!test && ( (bits >> h) & 1) === 1);
+			
+			if (h < 8) {
+				this.modules[8][this.moduleCount - h - 1] = mod;
+			} else if (h < 9) {
+				this.modules[8][15 - h - 1 + 1] = mod;
+			} else {
+				this.modules[8][15 - h - 1] = mod;
+			}
+		}
+	
+		// fixed module
+		this.modules[this.moduleCount - 8][8] = (!test);
+	
+	},
+	
+	mapData : function(data, maskPattern) {
+		
+		var inc = -1;
+		var row = this.moduleCount - 1;
+		var bitIndex = 7;
+		var byteIndex = 0;
+		
+		for (var col = this.moduleCount - 1; col > 0; col -= 2) {
+	
+			if (col === 6) col--;
+	
+			while (true) {
+	
+				for (var c = 0; c < 2; c++) {
+					
+					if (this.modules[row][col - c] === null) {
+						
+						var dark = false;
+	
+						if (byteIndex < data.length) {
+							dark = ( ( (data[byteIndex] >>> bitIndex) & 1) === 1);
+						}
+	
+						var mask = QRUtil.getMask(maskPattern, row, col - c);
+	
+						if (mask) {
+							dark = !dark;
+						}
+						
+						this.modules[row][col - c] = dark;
+						bitIndex--;
+	
+						if (bitIndex === -1) {
+							byteIndex++;
+							bitIndex = 7;
+						}
+					}
+				}
+								
+				row += inc;
+	
+				if (row < 0 || this.moduleCount <= row) {
+					row -= inc;
+					inc = -inc;
+					break;
+				}
+			}
+		}
+		
+	}
+
+};
+
+QRCode.PAD0 = 0xEC;
+QRCode.PAD1 = 0x11;
+
+QRCode.createData = function(typeNumber, errorCorrectLevel, dataList) {
+	
+	var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, errorCorrectLevel);
+	
+	var buffer = new QRBitBuffer();
+	
+	for (var i = 0; i < dataList.length; i++) {
+		var data = dataList[i];
+		buffer.put(data.mode, 4);
+		buffer.put(data.getLength(), QRUtil.getLengthInBits(data.mode, typeNumber) );
+		data.write(buffer);
+	}
+
+	// calc num max data.
+	var totalDataCount = 0;
+	for (var x = 0; x < rsBlocks.length; x++) {
+		totalDataCount += rsBlocks[x].dataCount;
+	}
+
+	if (buffer.getLengthInBits() > totalDataCount * 8) {
+		throw new Error("code length overflow. (" + 
+            buffer.getLengthInBits() + 
+            ">" +  
+            totalDataCount * 8 + 
+            ")");
+	}
+
+	// end code
+	if (buffer.getLengthInBits() + 4 <= totalDataCount * 8) {
+		buffer.put(0, 4);
+	}
+
+	// padding
+	while (buffer.getLengthInBits() % 8 !== 0) {
+		buffer.putBit(false);
+	}
+
+	// padding
+	while (true) {
+		
+		if (buffer.getLengthInBits() >= totalDataCount * 8) {
+			break;
+		}
+		buffer.put(QRCode.PAD0, 8);
+		
+		if (buffer.getLengthInBits() >= totalDataCount * 8) {
+			break;
+		}
+		buffer.put(QRCode.PAD1, 8);
+	}
+
+	return QRCode.createBytes(buffer, rsBlocks);
+};
+
+QRCode.createBytes = function(buffer, rsBlocks) {
+
+	var offset = 0;
+	
+	var maxDcCount = 0;
+	var maxEcCount = 0;
+	
+	var dcdata = new Array(rsBlocks.length);
+	var ecdata = new Array(rsBlocks.length);
+	
+	for (var r = 0; r < rsBlocks.length; r++) {
+
+		var dcCount = rsBlocks[r].dataCount;
+		var ecCount = rsBlocks[r].totalCount - dcCount;
+
+		maxDcCount = Math.max(maxDcCount, dcCount);
+		maxEcCount = Math.max(maxEcCount, ecCount);
+		
+		dcdata[r] = new Array(dcCount);
+		
+		for (var i = 0; i < dcdata[r].length; i++) {
+			dcdata[r][i] = 0xff & buffer.buffer[i + offset];
+		}
+		offset += dcCount;
+		
+		var rsPoly = QRUtil.getErrorCorrectPolynomial(ecCount);
+		var rawPoly = new QRPolynomial(dcdata[r], rsPoly.getLength() - 1);
+
+		var modPoly = rawPoly.mod(rsPoly);
+		ecdata[r] = new Array(rsPoly.getLength() - 1);
+		for (var x = 0; x < ecdata[r].length; x++) {
+            var modIndex = x + modPoly.getLength() - ecdata[r].length;
+			ecdata[r][x] = (modIndex >= 0)? modPoly.get(modIndex) : 0;
+		}
+
+	}
+	
+	var totalCodeCount = 0;
+	for (var y = 0; y < rsBlocks.length; y++) {
+		totalCodeCount += rsBlocks[y].totalCount;
+	}
+
+	var data = new Array(totalCodeCount);
+	var index = 0;
+
+	for (var z = 0; z < maxDcCount; z++) {
+		for (var s = 0; s < rsBlocks.length; s++) {
+			if (z < dcdata[s].length) {
+				data[index++] = dcdata[s][z];
+			}
+		}
+	}
+
+	for (var xx = 0; xx < maxEcCount; xx++) {
+		for (var t = 0; t < rsBlocks.length; t++) {
+			if (xx < ecdata[t].length) {
+				data[index++] = ecdata[t][xx];
+			}
+		}
+	}
+
+	return data;
+
+};
+
+module.exports = QRCode;
+
+}};const cache={};function req(n){n=n.replace(/^\.\//,'').replace(/\.js$/,'');if(!cache[n]){let m={exports:{}};cache[n]=m;mods[n](req,m,m.exports)}return cache[n].exports}return {QRCode:req("index"),level:req("QRErrorCorrectLevel")}})();
+</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])), strip=x=>x.replace(/<[^>]*>/g,''), main=$('main');
+const NAV=[['home','Operations'],['investigate','Start Investigation'],['lab','Virtual Laboratory'],['board','Evidence Board'],['database','Pathogen Database'],['explore','Symptom Explorer'],['quiz','Case Challenge'],['map','Food Source Map'],['results','Lab Results Viewer'],['qr','QR entry for students'],['teacher','Instructor / Debrief'],['teams','Group competition']];
+const STATIONS=['Specimen Receiving','Microscopy','Culture & Isolation','Biochemical Test','Molecular Detection','Toxin / Virulence','Case Summary'];
+const KEY='foodlab-v3-local';let store;try{store=JSON.parse(localStorage.getItem(KEY))}catch{}if(!store||!Array.isArray(store.teams)||!store.teams.length)store={teams:[{name:'Group 01',cases:{},quiz:{}}],team:0,level:'Basic',caseId:0};if(!store.teams[store.team])store.team=0;if(!GAME[store.caseId])store.caseId=0;let view='home',station=0,selected=null,qidx=0,sym=0,filterTime='all',filterCat='all',dbSearch='',mapPick=0,mapQuery=0,teacherPick=0,teacherShow=false,zoom=1,ctx,ambientNodes=[];
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(store))}catch{document.querySelector('footer').innerHTML='EDUCATIONAL SIMULATION • เบราว์เซอร์นี้ไม่อนุญาตให้บันทึกข้อมูลถาวร คะแนนจะหายเมื่อปิดหรือรีเฟรชหน้า • กรณีศึกษาและผลตรวจสมมติ'}},team=()=>store.teams[store.team],cur=()=>GAME[store.caseId],state=()=>team().cases[cur()[0]]??(team().cases[cur()[0]]={reveal:1,lab:[],links:{},a:null,b:null,done:false}),score=t=>GAME.reduce((n,c)=>{let s=t.cases[c[0]];return n+(s?.done?Number(s.a===c[9])+Number(s.b===c[11]):0)},0),completed=t=>GAME.filter(c=>t.cases[c[0]]?.done).length;
+function button(label,act,cls=''){return `<button class="${cls}" data-act="${esc(act)}">${esc(label)}</button>`}function navTo(id){if(!NAV.some(n=>n[0]===id))return;view=id;selected=null;$('sidebar').classList.remove('open');render();main.scrollIntoView({block:'start',behavior:'instant'});main.focus({preventScroll:true})}function title(k,h,d){return `<div class="eyebrow">${k}</div><h2>${h}</h2><p class="muted">${d}</p>`}function chooseCase(){return `<div class="row"><label class="field" style="flex:1">ภารกิจปัจจุบัน<select id="caseSelect">${GAME.map((c,i)=>`<option value="${i}" ${store.caseId===i?'selected':''}>${c[0]} · ${esc(c[1])}${team().cases[c[0]]?.done?' ✓':''}</option>`).join('')}</select></label><div class="score">${score(team())}/${GAME.length*2}</div></div>`}function setCase(i){store.caseId=i;station=0;selected=null;zoom=1;save();render()}function heroScene(){return `<svg viewBox="0 0 680 420" role="img" aria-label="ภาพวาดห้องปฏิบัติการเสมือน"><defs><linearGradient id="wall" x2="0" y2="1"><stop stop-color="#263c4e"/><stop offset="1" stop-color="#111b27"/></linearGradient><linearGradient id="metal" x2="1" y2="1"><stop stop-color="#afc6cf"/><stop offset=".42" stop-color="#556d7b"/><stop offset="1" stop-color="#293c4b"/></linearGradient><radialGradient id="screen"><stop stop-color="#36646a"/><stop offset="1" stop-color="#142735"/></radialGradient><linearGradient id="glass" x2="1" y2="0"><stop stop-color="#83e8d7" stop-opacity=".2"/><stop offset=".5" stop-color="#bafaf2" stop-opacity=".7"/><stop offset="1" stop-color="#237b85" stop-opacity=".2"/></linearGradient></defs><rect width="680" height="420" fill="url(#wall)"/><path d="M0 30H680 M0 260H680 M120 0V260 M370 0V260 M610 0V260" stroke="#526778" opacity=".4"/><path d="M80 0 L620 0 680 55 0 55Z" fill="#192632"/><path d="M160 32H570" stroke="#8ee7d5" stroke-width="3" opacity=".8"/><path d="M0 330L170 247H610L680 330V420H0Z" fill="#263e4d" stroke="#5a7384"/><path d="M0 330H680V353H0Z" fill="#65808d"/><path d="M160 354V420 M500 354V420" stroke="#101923" stroke-width="5"/><g transform="translate(366,57)"><rect x="0" y="0" width="246" height="156" rx="3" fill="#111923" stroke="#8196a5" stroke-width="3"/><rect x="8" y="8" width="230" height="140" fill="url(#screen)"/><path d="M20 24H222 M20 128H222 M34 20V138 M211 20V138" stroke="#75cbbb" opacity=".4"/><circle cx="122" cy="75" r="48" fill="none" stroke="#8cdacb" stroke-dasharray="2 5"/><circle cx="122" cy="75" r="37" fill="none" stroke="#8cdacb" opacity=".6"/><g class="float" style="transform-box:fill-box"><rect x="83" y="64" width="78" height="22" rx="11" fill="#7cc7a9" stroke="#c3f7dc" transform="rotate(-25 122 75)"/><path d="M93 67q12 -16 18 0t20 0t18 0" stroke="#214c46" fill="none" transform="rotate(-25 122 75)"/></g><path class="scan" d="M12 42H234" stroke="#b9ffef" stroke-width="2" opacity=".7"/><text x="20" y="22" fill="#b5e8df" font-size="9" font-family="monospace">SPECIMEN / SIMULATION</text><path d="M117 156v33h-43v8h95v-8h-42v-33" fill="#546f7e"/></g><g transform="translate(165,85)"><ellipse cx="93" cy="230" rx="90" ry="20" fill="#101923" opacity=".65"/><path d="M20 226 L35 210H155L170 226V240H20Z" fill="url(#metal)" stroke="#8196a5"/><path d="M125 212Q159 148 145 87Q139 51 103 45" fill="none" stroke="url(#metal)" stroke-width="31"/><path d="M100 48L66 10 42 28 79 69Z" fill="#455c6c" stroke="#a3b6c0" stroke-width="2"/><path d="M55 18L42 5 26 18 40 32Z" fill="#1a2533"/><rect x="70" y="59" width="36" height="43" rx="5" fill="url(#metal)" transform="rotate(-16 88 80)"/><rect x="76" y="105" width="15" height="33" rx="3" fill="#a7b7c4" transform="rotate(-10 83 120)"/><path d="M52 150H133V160H52Z" fill="#141e28" stroke="#a5bfc6"/><rect x="64" y="143" width="56" height="5" fill="#90e4d9" opacity=".8"/><circle cx="140" cy="146" r="14" fill="#2d4351" stroke="#a0b3bf"/><path class="pulse" d="M83 132L66 143H105Z" fill="#91f4e2" opacity=".55"/></g><g transform="translate(425,270)"><ellipse cx="50" cy="37" rx="56" ry="17" fill="#12212b"/><ellipse cx="50" cy="30" rx="51" ry="16" fill="#597a79" stroke="#b8e0cf" stroke-width="2"/><ellipse cx="50" cy="27" rx="47" ry="12" fill="#aecda1" opacity=".75"/>${Array.from({length:14},(_,i)=>`<circle cx="${15+(i*23)%70}" cy="${23+(i*7)%9}" r="${2+i%3}" fill="#e9d5a0"/>`).join('')}</g><g transform="translate(540,218)">${[0,1,2,3].map(i=>`<rect x="${i*25}" y="${i%2*9}" width="15" height="70" rx="6" fill="url(#glass)" stroke="#7caaa9"/><rect x="${i*25-1}" y="${i%2*9}" width="17" height="9" fill="#668d95"/>`).join('')}<path d="M-10 39H95V48H-10Z M-10 71H95V80H-10Z" fill="#475e6b"/></g><text x="355" y="391" font-size="11" letter-spacing="2" fill="#a4b9c6" font-family="monospace">VIRTUAL ANALYTICS / STATION 03</text></svg>`}
+function home(){return `<section class="hero"><div class="hero-copy"><div class="eyebrow">FIELD MODULE 03 / FOOD MICROBIOLOGY</div><h1>Trace the evidence.<br>Find the cause.</h1><p>เข้าสู่ห้องปฏิบัติการเสมือน สำรวจหลักฐาน ตั้งสมมติฐาน และวิเคราะห์สาเหตุของการระบาดจากอาหาร</p><div class="row">${button('Start investigation →','go:investigate','primary')}${button('Explore the lab','go:lab')}</div><p class="notice">CASE-BASED LEARNING / ไม่จำเป็นต้องลงทะเบียน</p></div><div class="hero-scene">${heroScene()}</div></section><div class="metrics">${[[D.length,'PATHOGEN RECORDS'],[GAME.length,'INVESTIGATION FILES'],[STATIONS.length,'LAB STATIONS'],[completed(team()),'CASES COMPLETED']].map(x=>`<div class="metric"><strong>${x[0]}</strong><label>${x[1]}</label></div>`).join('')}</div><div class="sectionhead"><div><div class="eyebrow">WORKSPACE / SELECT A MODULE</div><h2>Research modules</h2></div><span class="mono">${esc(team().name)} / ${store.level}</span></div><div class="grid">${[['lab','01','Virtual Laboratory','แปลผลตัวอย่างจำลองจาก 7 สถานี'],['board','02','Evidence Board','เชื่อมโยงหลักฐานกับสมมติฐาน'],['database','03','Pathogen Database','ค้นหาเชื้อและปัจจัยก่อโรค'],['explore','04','Symptom Explorer','เปรียบเทียบอาการและระยะฟักตัว'],['quiz','05','Case Challenge','ทบทวนด้วยโจทย์พร้อมคำอธิบาย'],['map','06','Food Source Map','สำรวจเส้นทางการปนเปื้อน'],['results','07','Lab Results Viewer','ดูรายงานผลที่เปิดแล้ว'],['qr','08','Student access','สร้าง QR จาก URL ที่เผยแพร่'],['teams','09','Group competition','เปรียบเทียบคะแนนกลุ่มในเครื่องเดียว']].map(x=>`<button class="tile" data-act="go:${x[0]}"><span class="mono">MODULE ${x[1]}</span><strong>${x[2]}</strong><small>${x[3]}</small><span class="mono">OPEN ↗</span></button>`).join('')}</div><div class="sectionhead"><h3>Reference library</h3></div>${sources()}`}
+function sources(){return `<div class="panel compact">${SOURCES.map(s=>`<a href="${s[1]}" target="_blank" rel="noopener">${s[0]} ↗</a>`).join(' &nbsp;·&nbsp; ')}<p class="notice">ช่วงระยะฟักตัวเป็นกรอบสำหรับการเรียนรู้และการสอบสวน อาจต่างจากเอกสารคลินิก; ภาพทุกภาพเป็นแผนภาพจำลอง ไม่ใช่ภาพผู้ป่วยหรือภาพผลตรวจจริง</p></div>`}
+const clueTitles=['ประวัติเหตุการณ์','หลักฐานทางระบาดวิทยา','ข้อมูลเพิ่มเติม'];function clues(c,s){return clueTitles.slice(0,s.reveal).map((x,i)=>`<div class="clue"><div class="mono">EVIDENCE 0${i+1} / ${x}</div><p>${esc(c[5+i])}</p></div>`).join('')}
+function patientPic(c){return `<svg class="patient-svg" viewBox="0 0 340 170" role="img" aria-label="แผนภาพผู้ป่วยจำลอง"><circle cx="75" cy="38" r="20" fill="#7896a5"/><path d="M50 65Q75 51 100 65L119 120H96L91 159H59L55 120H31Z" fill="#57798a" stroke="#8cabb6"/><path d="M75 74q-17 13 -5 27q22 10 15 -10q-6 -5 -10 -17" fill="#e3b17b" stroke="#f8d6a3"/><path d="M94 94H125L137 76H167" stroke="#83d8c6" fill="none" stroke-width="2"/><text x="171" y="70" fill="#d8e6ed" font-size="11" font-family="monospace">PATIENT PROFILE</text><text x="171" y="91" fill="#83d8c6" font-size="11" font-family="monospace">SIMULATED CASE ${c[0]}</text><path d="M170 118h20l7 -10 8 23 8 -14h89" stroke="#e0b777" fill="none" stroke-width="2"/></svg>`}
+function options(vals,key,s,correct){return vals.map((v,i)=>`<button class="choice ${s.done?(i===correct?'correct':s[key]===i?'wrong':''):s[key]===i?'selected':''}" aria-pressed="${s[key]===i}" ${s.done?'disabled':''} data-act="answer:${key}:${i}">${String.fromCharCode(65+i)}. ${esc(v)}</button>`).join('')}
+function debrief(c,s,teacher=false){return `<div class="feedback"><div class="eyebrow">DEBRIEF / ${teacher?'INSTRUCTOR':`${Number(s.a===c[9])+Number(s.b===c[11])}/2`}</div><h3>${esc(c[8][c[9]])}</h3><p><b>กลไก:</b> ${esc(c[10][c[11]])}</p><p><b>เหตุผล:</b> ${esc(c[12])}</p><p><b>สมมติฐานทางเลือก:</b> ${esc(c[13])}</p><p><b>หลักฐานยืนยันในเรื่องสมมติ:</b> ${esc(c[14])}</p><p><b>การป้องกัน:</b> ${esc(c[15])}</p></div>`}
+function investigate(){let c=cur(),s=state();return title('INVESTIGATION / CASE FILE','Start Investigation','เปิดหลักฐาน → ตรวจผลแล็บ → เชื่อมหลักฐาน → ตอบสมมติฐาน')+`<div class="panel">${chooseCase()}<div class="progress"><span style="width:${completed(team())/GAME.length*100}%"></span></div><small>สำเร็จ ${completed(team())}/${GAME.length} กรณี · ${esc(team().name)}</small></div><div class="sectionhead"><div><div class="eyebrow">FILE ${c[0]} / ${s.done?'DEBRIEFED':'OPEN'}</div><h2>${esc(c[1])}</h2></div>${button('Evidence Board ↗','go:board')}</div><div class="split"><div class="stack"><div><div class="visual">${illustration(c[2])}</div><button style="margin-top:8px" data-act="foodimage">เปิดภาพอาหาร / ตัวอย่าง</button></div><div class="panel"><div class="eyebrow">PATIENT DATA / SIMULATED</div>${patientPic(c)}<div class="stats"><div><small>INCUBATION</small><strong>${esc(c[3])}</strong></div><div><small>KEY SYMPTOMS</small><strong>${esc(c[4])}</strong></div></div><button data-act="patient">เปิดภาพและข้อมูลผู้ป่วย</button></div></div><div class="panel"><h3>Evidence intake <small>${s.reveal}/3</small></h3>${clues(c,s)}${s.reveal<3?button('เปิดหลักฐานถัดไป','reveal','primary'):''}<div class="rule"></div><div class="row"><span class="mono">LAB REPORTS ${s.lab.length}/7</span>${button('เข้าห้องปฏิบัติการ','go:lab')}${button('ดูรายงาน','go:results')}</div><p class="notice">Basic: เปิดหลักฐานครบ 3 ชิ้นก่อนตอบ / Advanced: อ่านผลตรวจอย่างน้อย 3 สถานีก่อนตอบ</p>${s.reveal===3?`<h3>1 / เชื้อหรือสมมติฐานที่เหมาะสมที่สุด</h3>${options(c[8],'a',s,c[9])}<h3 style="margin-top:15px">2 / กลไกหรือเหตุผลที่สอดคล้อง</h3>${options(c[10],'b',s,c[11])}${s.done?debrief(c,s):`<button class="primary" data-act="submit" ${s.a===null||s.b===null||(store.level==='Advanced'&&s.lab.length<3)?'disabled':''}>ส่งคำตอบ / ตรวจผล</button>`}`:''}${s.done?button('กรณีถัดไป →','nextcase','primary'):''}</div></div>`}
+function microscopy(kind,scale){let content='';if(kind==='none')return `<svg viewBox="0 0 400 260"><rect width="400" height="260" fill="#101b24"/><text x="200" y="135" fill="#b5c4cf" text-anchor="middle">NO SIMULATED IMAGE AVAILABLE</text></svg>`;for(let i=0;i<36;i++){let a=i*2.399,r=Math.sqrt((i+.4)/36)*100,x=200+Math.cos(a)*r,y=130+Math.sin(a)*r,rot=i*53%180;if(kind==='cocci'){content+=`<g transform="translate(${x} ${y})"><circle r="4.8" fill="#623d98"/><circle cx="6" cy="5" r="4.4" fill="#7851a2"/><circle cx="-5" cy="6" r="4" fill="#5a3986"/></g>`}else if(kind==='curved'){content+=`<path d="M${x-7} ${y}q6 -9 14 0" stroke="#bd5872" stroke-width="4" stroke-linecap="round" fill="none" transform="rotate(${rot} ${x} ${y})"/>`}else if(kind==='oocyst'){if(i%4===0)content+=`<circle cx="${x}" cy="${y}" r="10" fill="#c974a1" stroke="#8e3566"/><circle cx="${x+2}" cy="${y-2}" r="5" fill="#e7a7bc"/>`}else if(kind==='virus'){if(i%3===0)content+=`<g transform="translate(${x} ${y})"><circle r="9" fill="#62738a" stroke="#c0d0d8"/>${Array.from({length:6},(_,k)=>`<circle cx="${Math.cos(k)*6}" cy="${Math.sin(k)*6}" r="2" fill="#9bb4c2"/>`).join('')}</g>`}else{content+=`<rect x="${x-9}" y="${y-3}" width="18" height="6" rx="3" fill="${kind==='rodplus'?'#6e419c':'#c35b75'}" transform="rotate(${rot} ${x} ${y})"/>`}}
+return `<svg viewBox="0 0 400 260" role="img" aria-label="ภาพจำลองรูปร่างจุลินทรีย์ ไม่ใช่ภาพกล้องจริง"><defs><clipPath id="field"><circle cx="200" cy="130" r="115"/></clipPath><radialGradient id="fieldbg"><stop stop-color="#fff1e4"/><stop offset="1" stop-color="#c9c0d2"/></radialGradient></defs><rect width="400" height="260" fill="#111923"/><circle cx="200" cy="130" r="115" fill="${kind==='virus'?'#313c48':'url(#fieldbg)'}" stroke="#8398a8" stroke-width="3"/><g clip-path="url(#field)"><g transform="translate(200 130) scale(${scale}) translate(-200 -130)">${content}</g></g><path d="M200 16v12m0 204v12M85 130h12m206 0h12" stroke="#c0ded8"/><text x="12" y="247" fill="#a4c4cb" font-size="10" font-family="monospace">SCHEMATIC / DIGITAL ZOOM ${scale.toFixed(1)}x</text></svg>`}
+function culturePic(kind){if(kind==='none')return microscopy('none',1);let colors={cream:['#d5b48b','#e6dac1'],gold:['#ad824e','#e6b64f'],pink:['#c0a2ab','#d56a9c'],yellow:['#3e8e71','#e0d967'],green:['#3d8266','#65b38a'],red:['#cf9eac','#ba4e6c']}[kind]||['#b3a17d','#d9d1ba'];return `<svg viewBox="0 0 400 260" role="img" aria-label="ภาพวาดโคโลนีบนอาหารเลี้ยงเชื้อจำลอง"><rect width="400" height="260" fill="#101b24"/><circle cx="200" cy="126" r="112" fill="#82969b" stroke="#b3c2c7" stroke-width="2"/><circle cx="200" cy="126" r="105" fill="${colors[0]}"/>${Array.from({length:30},(_,i)=>{let a=i*2.399,r=Math.sqrt(i/30)*89;return `<circle cx="${200+Math.cos(a)*r}" cy="${126+Math.sin(a)*r}" r="${3+i%4}" fill="${colors[1]}" stroke="#eee5d5" stroke-opacity=".6"/>`}).join('')}<path d="M113 66Q163 14 240 32" fill="none" stroke="#e7f3f0" opacity=".6" stroke-width="5"/><text x="12" y="251" fill="#b0cad1" font-size="10">SCHEMATIC COLONY MORPHOLOGY / NOT TO SCALE</text></svg>`}
+function molecularPic(){return `<svg viewBox="0 0 400 200" role="img" aria-label="แผนภาพผลตรวจโมเลกุลเชิงสัญลักษณ์"><rect width="400" height="200" fill="#15212b"/><g stroke="#405a6d" stroke-width="1">${[40,80,120,160].map(y=>`<path d="M30 ${y}H370"/>`).join('')}</g><g fill="#91c9bc">${[0,1,2,3].map(i=>`<rect x="${70+i*76}" y="${40+i%2*40}" width="42" height="7" rx="2" opacity="${.5+i*.1}"/>`).join('')}</g><text x="30" y="184" fill="#b4d2cf" font-size="12" font-family="monospace">CONCEPTUAL ASSAY / NOT AN ACTUAL GEL</text></svg>`}
+function labText(c,i){let l=LAB[c[0]];return [l[0],l[2],l[4],l[5],l[6],l[7],'ทบทวนหลักฐานที่เปิดแล้ว และพิจารณาว่าหลักฐานใดยังขาดก่อนสรุปสมมติฐาน'][i]}
+function lab(){let c=cur(),s=state(),l=LAB[c[0]],opened=s.lab.includes(station);let visual=station===0?illustration(c[2]):station===1?microscopy(l[1],zoom):station===2?culturePic(l[3]):station===4?molecularPic():station===6?patientPic(c):`<svg viewBox="0 0 400 200"><rect width="400" height="200" fill="#14232e"/>${[0,1,2,3,4].map(i=>`<g transform="translate(${65+i*60},35)"><rect width="27" height="125" rx="12" fill="#4a6879" stroke="#a2c7cb"/><rect x="3" y="60" width="21" height="60" rx="8" fill="${['#cfb875','#6db7a6','#bd8291','#92acbd','#b0c7a3'][i]}"/><rect x="-2" width="31" height="14" fill="#97b4c0"/></g>`).join('')}<text x="200" y="182" text-anchor="middle" fill="#a9becb" font-size="11">ILLUSTRATION / NO REAGENT IDENTIFICATION</text></svg>`;
+return title('ANALYTICAL WING / VIRTUAL LAB','Virtual Laboratory','เลือกสถานีและเปิดรายงานเพื่อฝึกแปลผล ไม่ใช่การทดลองกับเชื้อจริง')+`<div class="panel">${chooseCase()}</div><div class="sectionhead"><h3>Case ${c[0]} · ${esc(c[1])}</h3>${button('กลับไปวิเคราะห์','go:investigate')}</div><div class="lab-layout"><div class="stationlist">${STATIONS.map((v,i)=>`<button class="${station===i?'active':''}" data-act="station:${i}"><b class="mono">0${i+1}</b> ${v}<small>${s.lab.includes(i)?'✓':'○'}</small></button>`).join('')}</div><div class="panel"><div class="row"><span class="eyebrow">STATION 0${station+1}</span><span class="spacer"></span><span class="tag">${opened?'REPORT OPEN':'REPORT SEALED'}</span></div><h2>${STATIONS[station]}</h2>${opened?`<div class="lab-screen">${visual}</div>${station===1&&l[1]!=='none'?`<div class="lab-controls"><label for="zoom">Digital zoom</label><input id="zoom" type="range" min="1" max="3" step=".25" value="${zoom}"><span>${zoom.toFixed(1)}×</span>${button('Reset zoom','zoomreset')}</div>`:''}<div class="report"><div class="eyebrow">SIMULATED RESULT</div><p>${esc(labText(c,station))}</p><p class="notice">${store.level==='Advanced'?'ประเมินความจำเพาะของหลักฐาน ผลตรวจบวกเพียงอย่างเดียวไม่ยืนยันแหล่งอาหารหรือการระบาด':'อ่านผลและพิจารณาว่าเชื่อมโยงกับอาการอย่างไร'}</p></div>`:`<div class="empty"><p>รายงานสถานีนี้ยังไม่เปิด</p><p class="muted">ภาพและข้อมูลจะปรากฏเมื่อเปิดผลตรวจ</p>${button('เปิดรายงานจำลอง','openlab','primary')}</div>`}<div class="actions">${button('Evidence Board ↗','go:board')}${button('Lab Results Viewer ↗','go:results')}</div></div></div>`}
+function getEvidence(c,s){let r=clueTitles.slice(0,s.reveal).map((t,i)=>({id:'e'+i,title:t,text:c[5+i]}));s.lab.slice().sort((a,b)=>a-b).forEach(i=>r.push({id:'l'+i,title:STATIONS[i],text:labText(c,i)}));return r}function board(){let c=cur(),s=state(),ev=getEvidence(c,s);return title('INVESTIGATION WALL / CONNECT THE DOTS','Evidence Board','ลากกระดาษหลักฐานไปวางบนสมมติฐาน หรือแตะหลักฐานแล้วแตะสมมติฐานเพื่อเชื่อมโยง (รองรับมือถือ)')+`<div class="panel">${chooseCase()}<div class="row">${button('เปิดหลักฐานเพิ่ม','go:investigate')}${button('เปิดผลแล็บ','go:lab')}${button('ล้างเส้นเชื่อม','clearlinks','secondary')}</div><p class="notice">เส้นเชื่อมแสดงเหตุผลที่กลุ่มกำลังพิจารณา ไม่ได้ยืนยันว่าคำตอบถูกต้อง · แตะคู่เดิมอีกครั้งเพื่อยกเลิก</p></div><div class="board" id="board"><svg id="connections" aria-hidden="true"></svg><div class="boardcol"><div class="mono">EVIDENCE / ${ev.length} FILES</div>${ev.map(e=>`<button draggable="true" id="ev-${e.id}" class="evidence ${selected===e.id?'selected':''}" data-evidence="${e.id}" data-act="evidence:${e.id}"><strong>${esc(e.title)}</strong><br><span class="compact">${esc(e.text)}</span></button>`).join('')}</div><div class="boardcol"><div class="mono">HYPOTHESES / 04</div>${c[8].map((v,i)=>`<button id="hyp-${i}" class="hyp ${Object.values(s.links).some(a=>a.includes(i))?'linked':''}" data-hyp="${i}" data-act="hyp:${i}"><small>${String.fromCharCode(65+i)}</small><br>${esc(v)}<br><small>${Object.values(s.links).filter(a=>a.includes(i)).length} connections</small></button>`).join('')}</div></div><div class="panel"><div class="eyebrow">LINK LOG</div>${ev.map(e=>s.links[e.id]?.length?`<p>${esc(e.title)} → ${s.links[e.id].map(i=>esc(c[8][i])).join(' / ')}</p>`:'').join('')||'<p class="muted">ยังไม่มีการเชื่อมโยง</p>'}${button('ส่งสมมติฐานใน Investigation','go:investigate','primary')}</div>`}
+function drawLinks(){const board=$('board'),svg=$('connections');if(!board||!svg)return;let b=board.getBoundingClientRect();svg.setAttribute('viewBox',`0 0 ${b.width} ${b.height}`);let html='';Object.entries(state().links).forEach(([id,arr])=>arr.forEach(i=>{let a=$('ev-'+id),d=$('hyp-'+i);if(!a||!d)return;let ar=a.getBoundingClientRect(),dr=d.getBoundingClientRect(),x=ar.right-b.left,y=ar.top+ar.height/2-b.top,X=dr.left-b.left,Y=dr.top+dr.height/2-b.top,m=(x+X)/2;html+=`<path d="M${x} ${y} C${m} ${y},${m} ${Y},${X} ${Y}" stroke="#e8a766" stroke-width="2" opacity=".85" fill="none"/><circle cx="${x}" cy="${y}" r="3" fill="#e8a766"/><circle cx="${X}" cy="${Y}" r="3" fill="#e8a766"/>`}));svg.innerHTML=html}
+function linkEvidence(id,i){if(!getEvidence(cur(),state()).some(e=>e.id===id))return;let a=state().links[id]??[];state().links[id]=a.includes(i)?a.filter(x=>x!==i):[...a,i];selected=null;save();render()}
+function results(){let c=cur(),s=state();return title('REPORT ARCHIVE / CASE FILE','Lab Results Viewer','ดูเฉพาะรายงานที่เปิดจากสถานีแล้ว พร้อมข้อจำกัดของการแปลผล')+`<div class="panel">${chooseCase()}${button('เปิดสถานีเพิ่มเติม','go:lab','primary')}</div><div class="grid two">${STATIONS.map((t,i)=>`<div class="panel"><div class="eyebrow">REPORT 0${i+1}</div><h3>${t}</h3>${s.lab.includes(i)?`<p>${esc(labText(c,i))}</p>${button('ดูภาพ / รายละเอียด','gotoStation:'+i)}`:`<p class="muted">ยังไม่ได้เปิดรายงาน</p>${button('ไปยังสถานี','gotoStation:'+i)}`}</div>`).join('')}</div><div class="panel"><p class="muted">ข้อมูลทั้งหมดสมมติขึ้นเพื่อการศึกษา ไม่ใช่ผลตรวจยืนยันจากห้องปฏิบัติการจริง</p></div>`}
+function record(d){return `<article class="panel record"><div class="eyebrow">${d[1]}</div><h3>${d[0]}</h3><dl><dt>INCUBATION PERIOD</dt><dd>${esc(d[4])}</dd><dt>FOOD ASSOCIATION</dt><dd>${esc(d[6])}</dd><dt>PATHOGENIC MECHANISM</dt><dd>${esc(d[7])}</dd><dt>CLINICAL CLUE</dt><dd>${esc(d[8])}</dd></dl></article>`}function dbRows(){let q=dbSearch.toLowerCase();return D.filter(d=>strip(d[0]).toLowerCase().includes(q)||d.slice(6).join(' ').toLowerCase().includes(q))}function database(){return title('KNOWLEDGE BASE / ORGANISM FILES','Pathogen Database','ค้นหาข้อมูลชื่อเชื้อ แหล่งอาหาร กลไกและอาการ')+`<div class="panel"><label class="field">ค้นหา<input class="search" id="dbSearch" value="${esc(dbSearch)}" placeholder="เช่น Salmonella, ข้าว, toxin"></label><div id="dbCount" class="notice">${dbRows().length} รายการ</div></div><div class="grid" id="dbRows">${dbRows().map(record).join('')}</div>${sources()}`}
+function explore(){let rows=D.filter(d=>(!sym||d[5].includes(sym))&&(filterCat==='all'||d[1]===filterCat)&&(filterTime==='all'||(d[2]!==null&&d[3]!==null&&d[2]<=Number(filterTime.split(',')[1])&&d[3]>=Number(filterTime.split(',')[0]))));return title('CLINICAL PATTERNS / DIFFERENTIAL','Symptom Explorer','กรองเพื่อเปรียบเทียบสมมติฐาน ไม่จัดอันดับความน่าจะเป็นและไม่ใช้ยืนยันเชื้อ')+`<div class="panel"><div class="chips">${labels.map((l,i)=>button(l,'sym:'+i,sym===i?'active':'')).join('')}</div><div class="row" style="margin-top:12px"><label class="field">ระยะฟักตัว<select id="timeFilter">${[['all','ทุกช่วง'],['0,6','0–6 ชม.'],['6,24','6–24 ชม.'],['24,72','1–3 วัน'],['72,168','3–7 วัน'],['168,Infinity','7 วันขึ้นไป']].map(([v,t])=>`<option value="${v}" ${filterTime===v?'selected':''}>${t}</option>`).join('')}</select></label><label class="field">กลุ่มเชื้อ<select id="catFilter">${['all','แบคทีเรีย','ไวรัส','ปรสิต'].map(v=>`<option value="${v}" ${filterCat===v?'selected':''}>${v==='all'?'ทุกกลุ่ม':v}</option>`).join('')}</select></label>${button('ล้างตัวกรอง','clearfilter')}</div><p class="notice">${rows.length} รายการ · เชื้อที่ไม่กำหนดช่วงฟักตัวจะแสดงเฉพาะเมื่อไม่กรองเวลา</p></div><div class="grid">${rows.map(record).join('')||'<p class="empty">ไม่มีรายการที่ตรงตัวกรอง ไม่ได้หมายความว่าไม่มีสาเหตุอื่น</p>'}</div>${sources()}`}
+function quiz(){let q=Q[qidx],v=team().quiz[qidx];return title('TRAINING / RAPID CASES','Case Challenge','แบบฝึกหัดเดิม 7 ข้อ พร้อมเฉลยหลังตอบ')+`<div class="panel"><div class="row"><div class="eyebrow">CASE ${qidx+1}/${Q.length}</div><span class="spacer"></span><span class="score">${Q.filter((x,i)=>team().quiz[i]===x[4]).length}/${Q.length}</span></div><h2>${esc(q[0])}</h2><p>${esc(q[1])}</p><h3>${esc(q[2])}</h3>${q[3].map((o,i)=>`<button ${v!==undefined?'disabled':''} class="choice ${v!==undefined?(i===q[4]?'correct':v===i?'wrong':''):''}" data-act="quizanswer:${i}">${String.fromCharCode(65+i)}. ${esc(o)}</button>`).join('')}${v!==undefined?`<div class="feedback"><b>${v===q[4]?'ถูกต้อง':'คำตอบที่เหมาะสม: '+esc(q[3][q[4]])}</b><p>${esc(q[5])}</p></div>`:''}<div class="actions"><button data-act="quizprev" ${qidx===0?'disabled':''}>ก่อนหน้า</button><button data-act="quiznext" ${qidx===Q.length-1?'disabled':''}>ถัดไป</button>${button('เริ่มแบบฝึกหัดใหม่','quizreset')}</div></div>`}
+const MAP=[['สัตว์และฟาร์ม','มูลสัตว์และแหล่งน้ำ','ควบคุมสุขลักษณะฟาร์มและน้ำ','ไข่|สัตว์ปีก|เนื้อ|หมู|นม'],['การผลิต / แปรรูป','ปนเปื้อนข้ามจากวัตถุดิบหรืออุปกรณ์','แยกวัตถุดิบดิบและผลิตภัณฑ์พร้อมบริโภค','เนื้อ|อาหารพร้อมบริโภค|ข้าว'],['การขนส่ง / เก็บรักษา','อุณหภูมิหรือระยะเวลาไม่เหมาะสม','ควบคุม cold chain และระยะเวลา','อาหารจัดเลี้ยง|แช่เย็น|ข้าว|ครีม'],['ผู้บริโภค / จุดจำหน่าย','มือ น้ำ อาหารปรุงไม่สุก','น้ำสะอาด ล้างมือ ปรุงอาหารเหมาะสม','อาหาร|น้ำ|ผัก|หอย']];function foodMap(){let m=MAP[mapPick],r=D.filter(d=>m[3].split('|').some(w=>d[6].includes(w)));return title('TRACEBACK / FARM TO FORK','Food Source Map','แผนผังเชิงแนวคิด ไม่ใช่แผนที่สถานที่จริง เลือกจุดเพื่อสำรวจแหล่งปนเปื้อน')+`<div class="panel"><div class="flow">${MAP.map((x,i)=>`<button class="${i===mapPick?'active':''}" data-act="map:${i}"><small>STAGE 0${i+1}</small><br><b>${x[0]}</b></button>`).join('')}</div><div class="rule"></div><h3>${m[0]}</h3><p><b>ตัวอย่างความเสี่ยง:</b> ${m[1]}</p><p><b>แนวทางควบคุม:</b> ${m[2]}</p></div><div class="sectionhead"><h3>ตัวอย่างเชื้อที่เกี่ยวข้อง (${r.length})</h3></div><div class="grid">${r.map(record).join('')}</div>`}
+function teams(){return title('LOCAL SESSION / GROUP MODE','Group competition','แข่งขันแบบผลัดกันใช้เครื่องเดียวกันหรือเบราว์เซอร์เดียวกัน ไม่มีการส่งคะแนนข้ามอุปกรณ์')+`<div class="panel"><label class="field">ชื่อกลุ่ม (ไม่ต้องกรอกชื่อจริง)<input id="teamName" maxlength="40" placeholder="Group 02"></label><div class="row" style="margin-top:12px">${button('สร้างกลุ่มใหม่','addteam','primary')}${button('ล้างคะแนนกลุ่มปัจจุบัน','resetteam')}</div></div><div class="panel tablewrap"><table><thead><tr><th>GROUP</th><th>MISSIONS</th><th>SCORE</th><th>QUIZ</th><th>SESSION</th></tr></thead><tbody>${store.teams.map((t,i)=>({t,i})).sort((a,b)=>score(b.t)-score(a.t)).map(({t,i})=>`<tr><td>${esc(t.name)}</td><td>${completed(t)}/${GAME.length}</td><td class="score">${score(t)}/${GAME.length*2}</td><td>${Q.filter((q,j)=>t.quiz[j]===q[4]).length}/${Q.length}</td><td>${i===store.team?'กำลังใช้งาน':button('สลับกลุ่ม','team:'+i)}</td></tr>`).join('')}</tbody></table></div><p class="notice">คะแนนมาจากคำตอบครั้งแรกต่อกรณี (2 คะแนน) ใช้การตั้งค่าระดับเดียวกันเพื่อความเป็นธรรม คะแนนอยู่ใน localStorage ของเบราว์เซอร์ อาจหายเมื่อผู้ใช้ล้างข้อมูล</p>`}
+function teacher(){let c=GAME[teacherPick];return title('PRESENTATION / INSTRUCTOR','Instructor Debrief','โหมดฉายเฉลยสำหรับผู้สอน ไม่ใช่ระบบยืนยันตัวตนหรือการซ่อนเฉลยอย่างปลอดภัย')+`<div class="panel"><label class="field">เลือกกรณีสำหรับอภิปราย<select id="teacherSelect">${GAME.map((x,i)=>`<option value="${i}" ${i===teacherPick?'selected':''}>${x[0]} · ${esc(x[1])}</option>`).join('')}</select></label><h2 style="margin-top:15px">${esc(c[1])}</h2><div class="split"><div class="visual">${illustration(c[2])}</div><div><p><b>ระยะฟักตัว:</b> ${esc(c[3])}</p><p><b>อาการ:</b> ${esc(c[4])}</p>${clues(c,{reveal:3})}</div></div>${button(teacherShow?'ซ่อนเฉลย':'เปิดเฉลยบนหน้าจอ','teacherToggle','primary')}${teacherShow?debrief(c,{},true):''}${button('แสดงเต็มจอ / ออกจากเต็มจอ','fullscreen')}</div>`}
+function qr(){let actual=location.protocol.startsWith('http')&&!['localhost','127.0.0.1'].includes(location.hostname)?location.href.split(/[?#]/)[0]:'';return title('STUDENT ACCESS / LINK GENERATOR','QR entry for students','สร้าง QR Code จาก URL จริงของเว็บไซต์ที่อัปโหลดบน GitHub Pages หรือโฮสต์ของอาจารย์')+`<div class="panel"><label class="field">Public website URL<input id="qrUrl" type="url" placeholder="https://username.github.io/foodborne-pathogen-explorer/" value="${esc(actual)}"></label><div class="row" style="margin-top:12px">${button('Generate QR','generateqr','primary')}<button id="qrDownload" data-act="downloadqr" disabled>บันทึก QR PNG</button></div><p id="qrMsg" class="notice">ยังไม่ได้เผยแพร่เว็บไซต์ในนามอาจารย์ โปรดใช้ URL จริงหลัง deploy</p><div class="qrbox" id="qrOutput" hidden><canvas id="qrCanvas" aria-label="QR code"></canvas></div></div>`}
+function makeQR(){let raw=$('qrUrl').value.trim(),url;try{url=new URL(raw);if(!['http:','https:'].includes(url.protocol))throw Error();let v=url.href;if(!/^[\x20-\x7e]+$/.test(v)||v.length>500)throw Error();let code=new LocalQR.QRCode(-1,LocalQR.level.M);code.addData(v);code.make();let n=code.getModuleCount(),scale=Math.max(4,Math.floor(320/(n+8))),cv=$('qrCanvas');cv.width=cv.height=(n+8)*scale;let g=cv.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,cv.width,cv.height);g.fillStyle='#000';for(let i=0;i<n;i++)for(let j=0;j<n;j++)if(code.isDark(i,j))g.fillRect((j+4)*scale,(i+4)*scale,scale,scale);$('qrOutput').hidden=false;$('qrDownload').disabled=false;$('qrMsg').textContent='URL: '+v+' · ทดสอบสแกนก่อนนำไปใช้'}catch{$('qrMsg').textContent='กรุณาใช้ URL http/https ที่ถูกต้องและไม่ยาวเกินไป';$('qrOutput').hidden=true;$('qrDownload').disabled=true}}
+function render(){let renderers={home,investigate,lab,board,database,explore,quiz,map:foodMap,results,qr,teacher,teams};$('nav').innerHTML=NAV.map(([id,label],i)=>`<button data-act="go:${id}" class="${view===id?'active':''}" ${view===id?'aria-current="page"':''}><b>${String(i).padStart(2,'0')}</b>${label}</button>`).join('');$('crumb').textContent=NAV.find(x=>x[0]===view)[1];$('level').textContent=store.level;$('teamLink').textContent=team().name;main.innerHTML=renderers[view]();if($('caseSelect'))$('caseSelect').onchange=e=>setCase(+e.target.value);if($('zoom'))$('zoom').oninput=e=>{zoom=+e.target.value;let field=main.querySelector('.lab-screen');field.innerHTML=microscopy(LAB[cur()[0]][1],zoom);e.target.nextElementSibling.textContent=zoom.toFixed(1)+'×'};if($('dbSearch'))$('dbSearch').oninput=e=>{dbSearch=e.target.value;$('dbRows').innerHTML=dbRows().map(record).join('');$('dbCount').textContent=dbRows().length+' รายการ'};if($('timeFilter'))$('timeFilter').onchange=e=>{filterTime=e.target.value;render()};if($('catFilter'))$('catFilter').onchange=e=>{filterCat=e.target.value;render()};if($('teacherSelect'))$('teacherSelect').onchange=e=>{teacherPick=+e.target.value;teacherShow=false;render()};if(view==='board'){drawLinks();document.querySelectorAll('[data-evidence]').forEach(el=>el.ondragstart=e=>{e.dataTransfer.setData('text/plain',el.dataset.evidence);e.dataTransfer.effectAllowed='link'});document.querySelectorAll('[data-hyp]').forEach(el=>{el.ondragover=e=>{e.preventDefault();el.classList.add('dragover')};el.ondragleave=()=>el.classList.remove('dragover');el.ondrop=e=>{e.preventDefault();linkEvidence(e.dataTransfer.getData('text/plain'),+el.dataset.hyp)}})}save()}
+function modal(html){$('dialogContent').innerHTML=html;$('dialog').showModal()}$('closeDialog').onclick=()=>$('dialog').close();$('menu').onclick=()=>$('sidebar').classList.toggle('open');$('teamLink').onclick=()=>navTo('teams');$('level').onclick=()=>{store.level=store.level==='Basic'?'Advanced':'Basic';save();render()};window.addEventListener('resize',drawLinks);
+async function toggleAudio(){if(ctx){await ctx.close();ctx=null;ambientNodes=[];$('audio').textContent='♬ Ambient off';$('audio').setAttribute('aria-pressed','false');return}try{let C=window.AudioContext||window.webkitAudioContext;ctx=new C();await ctx.resume();let gain=ctx.createGain();gain.gain.value=.035;gain.connect(ctx.destination);[55,82.4,110].forEach((f,i)=>{let osc=ctx.createOscillator(),g=ctx.createGain();osc.type='sine';osc.frequency.value=f;g.gain.value=.23/(i+1);osc.connect(g).connect(gain);osc.start();ambientNodes.push(osc,g)});let length=ctx.sampleRate*3,buf=ctx.createBuffer(1,length,ctx.sampleRate),a=buf.getChannelData(0),last=0;for(let i=0;i<length;i++){last=.96*last+.04*(Math.random()*2-1);a[i]=last}let noise=ctx.createBufferSource();noise.buffer=buf;noise.loop=true;let lp=ctx.createBiquadFilter();lp.type='lowpass';lp.frequency.value=360;noise.connect(lp).connect(gain);noise.start();ambientNodes.push(noise,lp,gain);$('audio').textContent='♬ Ambient on';$('audio').setAttribute('aria-pressed','true')}catch{$('audio').textContent='Audio unavailable';ctx=null}}$('audio').onclick=toggleAudio;
+document.addEventListener('click',e=>{let b=e.target.closest('[data-act]');if(!b||b.disabled)return;let [act,x,y]=b.dataset.act.split(':');let s=state(),c=cur();switch(act){case'go':navTo(x);return;case'reveal':s.reveal=Math.min(3,s.reveal+1);break;case'foodimage':modal(`<h2>Food evidence / ${c[0]}</h2><div class="visual">${illustration(c[2])}</div><p>${esc(c[5])}</p><p class="muted">ภาพอาหารเป็นภาพจำลองเพื่อกิจกรรม ไม่ใช่หลักฐานจริง</p>`);return;case'patient':modal(`<h2>Patient profile / ${c[0]}</h2>${patientPic(c)}<p>${esc(c[4])}</p><p class="muted">ภาพผู้ป่วยเชิงสัญลักษณ์ ไม่มีข้อมูลบุคคลจริง</p>`);return;case'answer':if(!s.done)s[x]=+y;break;case'submit':if(s.reveal===3&&s.a!==null&&s.b!==null&&(store.level==='Basic'||s.lab.length>=3))s.done=true;break;case'nextcase':setCase((store.caseId+1)%GAME.length);return;case'station':station=+x;zoom=1;break;case'openlab':if(!s.lab.includes(station))s.lab.push(station);break;case'zoomreset':zoom=1;break;case'gotoStation':station=+x;zoom=1;navTo('lab');return;case'evidence':selected=selected===x?null:x;break;case'hyp':if(selected){linkEvidence(selected,+x);return}break;case'clearlinks':s.links={};selected=null;break;case'sym':sym=+x;break;case'clearfilter':sym=0;filterTime='all';filterCat='all';break;case'quizanswer':if(team().quiz[qidx]===undefined)team().quiz[qidx]=+x;break;case'quizprev':qidx=Math.max(0,qidx-1);break;case'quiznext':qidx=Math.min(Q.length-1,qidx+1);break;case'quizreset':if(confirm('ล้างคะแนนแบบฝึกหัดของกลุ่มนี้?')){team().quiz={};qidx=0}break;case'map':mapPick=+x;break;case'addteam':{let n=$('teamName').value.trim();if(!n){$('teamName').focus();return}if(store.teams.some(t=>t.name.toLowerCase()===n.toLowerCase())){modal('<h3>ชื่อกลุ่มซ้ำ</h3><p>กรุณาเลือกชื่ออื่นหรือสลับไปกลุ่มเดิม</p>');return}store.teams.push({name:n,cases:{},quiz:{}});store.team=store.teams.length-1;break}case'team':store.team=+x;break;case'resetteam':if(confirm('ล้างคะแนนและหลักฐานของกลุ่มนี้ทั้งหมด?')){team().cases={};team().quiz={};selected=null}break;case'teacherToggle':teacherShow=!teacherShow;break;case'fullscreen':if(document.fullscreenElement)document.exitFullscreen?.();else document.documentElement.requestFullscreen?.().catch(()=>{});return;case'generateqr':makeQR();return;case'downloadqr':{let a=document.createElement('a');a.download='foodlab-student-qr.png';a.href=$('qrCanvas').toDataURL('image/png');a.click();return}default:return}save();render()});render();
+
+</script>
+</body></html>
